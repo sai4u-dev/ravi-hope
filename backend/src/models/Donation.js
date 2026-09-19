@@ -12,8 +12,11 @@ const DonationSchema = new mongoose.Schema({
   paypalOrderId: String,
   paypalCaptureId: String,
   paypalPayerEmail: String,
-  status: { type: String, enum: ['created', 'completed', 'failed'], default: 'created' },
+  paypalSubscriptionId: String,
+  paypalPlanId: String,
+  status: { type: String, enum: ['created', 'completed', 'failed', 'active', 'cancelled'], default: 'created' },
   rawPaypalResponse: Object,
+  paypalWebhookVerified: { type: Boolean, default: false },
 }, { timestamps: true });
 
 export default mongoose.model('Donation', DonationSchema);

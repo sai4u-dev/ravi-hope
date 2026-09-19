@@ -5,14 +5,18 @@
     "start": "node src/server.js"
   },
   "dependencies": {
+    "bcryptjs": "^3.0.3",
     "cors": "latest",
     "dotenv": "latest",
     "express": "latest",
     "express-rate-limit": "latest",
     "helmet": "latest",
+    "jsonwebtoken": "^9.0.3",
     "mongoose": "latest",
     "morgan": "latest",
-    "nodemailer": "latest"
+    "multer": "^2.4.0",
+    "nodemailer": "latest",
+    "razorpay": "^2.9.8"
   },
   "devDependencies": {
     "nodemon": "latest"

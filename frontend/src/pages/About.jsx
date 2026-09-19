@@ -1,7 +1,27 @@
-import PageHtml from '../PageHtml.jsx';
+import { useContent } from '../context/ContentContext.jsx';
+import { Link } from 'react-router-dom';
 
-const html = "\n<section class=\"hero\"><div class=\"container\"><p class=\"eyebrow\">About us</p><h1>Built on compassion, accountability, and community partnership.</h1><p class=\"lead\">HopeBridge International began as a small volunteer relief effort and grew into a global charitable organization connecting international donors with locally led impact.</p></div></section>\n<section class=\"section\"><div class=\"container grid grid-2\"><div class=\"card reveal\"><h2>Our History</h2><p>Founded by community leaders and faith-inspired volunteers, HopeBridge was created to serve vulnerable families through practical help, transparent donations, and long-term development programs.</p><p>Today, we work with local partners across education, healthcare, child welfare, community development, and emergency relief.</p></div><div class=\"card reveal\"><h2>Vision</h2><p>A world where every child and family has access to dignity, opportunity, safety, and hope.</p><h2>Mission</h2><p>To mobilize compassionate supporters worldwide and deliver high-impact programs through trusted local partnerships.</p></div></div></section>\n<section class=\"section\"><div class=\"container\"><div class=\"section-head\"><div><p class=\"eyebrow\">Core values</p><h2>What guides our work.</h2></div></div><div class=\"grid grid-4\"><div class=\"card reveal\"><h3>Compassion</h3><p>We serve people with empathy, respect, and care.</p></div><div class=\"card reveal\"><h3>Integrity</h3><p>We report honestly and steward donations responsibly.</p></div><div class=\"card reveal\"><h3>Community</h3><p>We build with local leaders, not around them.</p></div><div class=\"card reveal\"><h3>Service</h3><p>We welcome supporters from every background to do good together.</p></div></div></div></section>\n<section class=\"section\"><div class=\"container\"><div class=\"section-head\"><div><p class=\"eyebrow\">Leadership</p><h2>Experienced, accountable, mission-led.</h2></div></div><div class=\"grid grid-3\"><div class=\"card reveal\"><h3>Grace Matthews</h3><p>Executive Director</p><p>Leads global partnerships and donor accountability.</p></div><div class=\"card reveal\"><h3>Samuel Rivera</h3><p>Programs Director</p><p>Oversees field operations and impact measurement.</p></div><div class=\"card reveal\"><h3>Naomi Patel</h3><p>Finance & Compliance</p><p>Manages reporting, receipts, and governance systems.</p></div></div></div></section>\n";
-
-export default function About() {
-  return <PageHtml html={html} />;
+export default function About(){
+  const { data } = useContent();
+  const about=data.about||{};
+  const values=about.values||[];
+  return <>
+    <section className="hero"><div className="container"><p className="eyebrow">About us</p><h1>Built on compassion, accountability, and community partnership.</h1><p className="lead">{about.historyText?.slice(0,160) || 'HopeBridge International began as a small volunteer relief effort and grew into a global charitable organization connecting international donors with locally led impact.'}</p></div></section>
+    <section className="section"><div className="container grid grid-2">
+      <div className="card reveal"><h2>{about.historyTitle||'Our History'}</h2><p>{about.historyText}</p><p>Today, we work with local partners across education, healthcare, child welfare, community development, and emergency relief — with PayPal-verified transparent giving.</p></div>
+      <div className="card reveal"><h2>Vision</h2><p>{about.vision}</p><h2>Mission</h2><p>{about.mission}</p></div>
+    </div></section>
+    <section className="section"><div className="container">
+      <div className="section-head"><div><p className="eyebrow">Core values</p><h2>What guides our work.</h2></div></div>
+      <div className="grid grid-4">{values.map((v,i)=> <div key={i} className="card reveal"><h3>{v.title}</h3><p className="small-note">{v.desc}</p></div>)}</div>
+    </div></section>
+    <section className="section"><div className="container"><div className="cta-band"><div><h3>Transparency is worship</h3><p className="small-note">Every donation receives an instant PayPal receipt and is tracked in real time. Read our stewardship report.</p></div><Link className="btn btn-primary" to="/donate">Give with trust →</Link></div></div></section>
+    <section className="section"><div className="container grid grid-3">
+      {[
+        {name:'Sarah Williams',role:'Executive Director',bio:'Leads strategy and partnerships with 12 years in humanitarian work.'},
+        {name:'Pastor James Lee',role:'Outreach Coordinator',bio:'Connects churches and prayer networks worldwide.'},
+        {name:'Dr. Priya Sharma',role:'Health Program Lead',bio:'Oversees mobile clinics and maternal health initiatives.'},
+      ].map(m=> <div key={m.name} className="card reveal"><h3>{m.name}</h3><p className="small-note" style={{color:'var(--green)',fontWeight:700}}>{m.role}</p><p className="small-note">{m.bio}</p></div>)}
+    </div></section>
+  </>;
 }

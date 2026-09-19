@@ -1,7 +1,24 @@
-import PageHtml from '../PageHtml.jsx';
-
-const html = "\n<section class=\"hero\"><div class=\"container\"><p class=\"eyebrow\">Our programs</p><h1>Five focused ways to create measurable change.</h1><p class=\"lead\">Each program includes clear objectives, field reporting, donor updates, and gallery-ready impact stories.</p></div></section>\n<section class=\"section\"><div class=\"container grid grid-2\">\n<article id=\"education\" class=\"card reveal\"><div class=\"program-icon\">\ud83d\udcda</div><h2>Education</h2><p>Scholarships, school supplies, tutoring, digital learning labs, teacher support, and mentoring.</p><img src=\"https://images.unsplash.com/photo-1497633762265-9d179a990aa6?auto=format&fit=crop&w=1000&q=80\" alt=\"Education program\"></article>\n<article id=\"healthcare\" class=\"card reveal\"><div class=\"program-icon\">\u2695\ufe0f</div><h2>Healthcare</h2><p>Medical camps, basic medicines, maternal health, wellness education, and emergency referrals.</p><img src=\"https://images.unsplash.com/photo-1576091160550-2173dba999ef?auto=format&fit=crop&w=1000&q=80\" alt=\"Healthcare program\"></article>\n<article id=\"children\" class=\"card reveal\"><div class=\"program-icon\">\ud83e\uddd2</div><h2>Child Welfare</h2><p>Nutrition, protection, counseling, school continuity, family support, and safe care networks.</p><img src=\"https://images.unsplash.com/photo-1488521787991-ed7bbaae773c?auto=format&fit=crop&w=1000&q=80\" alt=\"Child welfare program\"></article>\n<article id=\"community\" class=\"card reveal\"><div class=\"program-icon\">\ud83e\udd1d</div><h2>Community Development</h2><p>Clean water, livelihood skills, women empowerment, sanitation, and community resilience.</p><img src=\"https://images.unsplash.com/photo-1469571486292-0ba58a3f068b?auto=format&fit=crop&w=1000&q=80\" alt=\"Community development\"></article>\n<article id=\"relief\" class=\"card reveal\"><div class=\"program-icon\">\ud83d\udd4a\ufe0f</div><h2>Emergency Relief</h2><p>Food, shelter, hygiene kits, trauma care, and recovery support after floods, conflict, or crisis.</p><img src=\"https://images.unsplash.com/photo-1593113598332-cd288d649433?auto=format&fit=crop&w=1000&q=80\" alt=\"Emergency relief\"></article>\n</div></section>\n<section class=\"section\"><div class=\"container\"><h2>Program Gallery</h2><div id=\"galleryGrid\" class=\"gallery-grid\"></div></div></section>\n";
-
-export default function Programs() {
-  return <PageHtml html={html} />;
+import { useContent } from '../context/ContentContext.jsx';
+import { API_URL } from '../api.js';
+function resolve(src){ return src?.startsWith('http')?src:`${API_URL}${src}`; }
+export default function Programs(){
+  const { data } = useContent();
+  const programs=data.programs||[];
+  return <>
+    <section className="hero"><div className="container"><p className="eyebrow">Our programs</p><h1>Five focused ways to create measurable change.</h1><p className="lead">Each program includes clear objectives, field reporting, donor updates, and gallery-ready impact stories.</p></div></section>
+    <section className="section"><div className="container grid grid-2">
+      {programs.map(p=> <article key={p.key} id={p.key} className="card reveal">
+        <div className="program-icon">{p.icon}</div>
+        <h2>{p.title}</h2>
+        <p className="small-note">{p.description}</p>
+        {p.image && <img src={resolve(p.image)} alt={p.title} style={{width:'100%',height:180,objectFit:'cover',borderRadius:12,marginTop:10,border:'1px solid var(--border)'}}/>}
+      </article>)}
+    </div></section>
+    <section className="section"><div className="container">
+      <div className="card reveal" style={{display:'flex',alignItems:'center',justifyContent:'space-between',flexWrap:'wrap',gap:12}}>
+        <div><h3 style={{margin:0}}>Ready to fund hope?</h3><p className="small-note">Choose a program on the donation page and see your impact.</p></div>
+        <a className="btn btn-primary" href="/donate">Donate to a Program →</a>
+      </div>
+    </div></section>
+  </>;
 }

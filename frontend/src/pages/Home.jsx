@@ -1,7 +1,137 @@
-import PageHtml from '../PageHtml.jsx';
+import { useEffect, useState } from 'react';
+import { Link } from 'react-router-dom';
+import { useContent } from '../context/ContentContext.jsx';
+import { API_URL } from '../api.js';
 
-const html = "\n<section class=\"hero\"><div class=\"container hero-grid\">\n<div class=\"reveal\"><p class=\"eyebrow\">Faith \u2022 Hope \u2022 Service</p><h1>Sharing Christ-like compassion through practical help.</h1><p class=\"lead\">HopeBridge International serves children, widows, families, and communities through education, healthcare, food support, prayerful care, and emergency relief.</p><div class=\"scripture-box\">\u201cLet all that you do be done in love.\u201d \u2014 1 Corinthians 16:14</div><div class=\"hero-actions\"><a class=\"btn btn-primary\" href=\"/donate\">Donate Now</a><a class=\"btn btn-soft\" href=\"/volunteer\">Serve as Volunteer</a></div></div>\n<div class=\"reveal\"><div class=\"hero-tinker\" aria-label=\"Many small ministry and charity images\"><figure class=\"tinker-card\"><img src=\"https://images.unsplash.com/photo-1469571486292-0ba58a3f068b?auto=format&fit=crop&w=500&q=70\" alt=\"Christian charity outreach image 1\" loading=\"lazy\"></figure>\n<figure class=\"tinker-card\"><img src=\"https://images.unsplash.com/photo-1509099836639-18ba1795216d?auto=format&fit=crop&w=500&q=70\" alt=\"Christian charity outreach image 2\" loading=\"lazy\"></figure>\n<figure class=\"tinker-card\"><img src=\"https://images.unsplash.com/photo-1488521787991-ed7bbaae773c?auto=format&fit=crop&w=500&q=70\" alt=\"Christian charity outreach image 3\" loading=\"lazy\"></figure>\n<figure class=\"tinker-card\"><img src=\"https://images.unsplash.com/photo-1593113598332-cd288d649433?auto=format&fit=crop&w=500&q=70\" alt=\"Christian charity outreach image 4\" loading=\"lazy\"></figure>\n<figure class=\"tinker-card\"><img src=\"https://images.unsplash.com/photo-1584515933487-779824d29309?auto=format&fit=crop&w=500&q=70\" alt=\"Christian charity outreach image 5\" loading=\"lazy\"></figure>\n<figure class=\"tinker-card\"><img src=\"https://images.unsplash.com/photo-1497633762265-9d179a990aa6?auto=format&fit=crop&w=500&q=70\" alt=\"Christian charity outreach image 6\" loading=\"lazy\"></figure>\n<figure class=\"tinker-card\"><img src=\"https://images.unsplash.com/photo-1523050854058-8df90110c9f1?auto=format&fit=crop&w=500&q=70\" alt=\"Christian charity outreach image 7\" loading=\"lazy\"></figure>\n<figure class=\"tinker-card\"><img src=\"https://images.unsplash.com/photo-1576091160550-2173dba999ef?auto=format&fit=crop&w=500&q=70\" alt=\"Christian charity outreach image 8\" loading=\"lazy\"></figure>\n<figure class=\"tinker-card\"><img src=\"https://images.unsplash.com/photo-1542810634-71277d95dcbb?auto=format&fit=crop&w=500&q=70\" alt=\"Christian charity outreach image 9\" loading=\"lazy\"></figure>\n<figure class=\"tinker-card\"><img src=\"https://images.unsplash.com/photo-1488521787991-ed7bbaae773c?auto=format&fit=crop&w=500&q=70\" alt=\"Christian charity outreach image 10\" loading=\"lazy\"></figure>\n<figure class=\"tinker-card\"><img src=\"https://images.unsplash.com/photo-1517048676732-d65bc937f952?auto=format&fit=crop&w=500&q=70\" alt=\"Christian charity outreach image 11\" loading=\"lazy\"></figure>\n<figure class=\"tinker-card\"><img src=\"https://images.unsplash.com/photo-1559027615-cd4628902d4a?auto=format&fit=crop&w=500&q=70\" alt=\"Christian charity outreach image 12\" loading=\"lazy\"></figure>\n<figure class=\"tinker-card\"><img src=\"https://images.unsplash.com/photo-1521791136064-7986c2920216?auto=format&fit=crop&w=500&q=70\" alt=\"Christian charity outreach image 13\" loading=\"lazy\"></figure>\n<figure class=\"tinker-card\"><img src=\"https://images.unsplash.com/photo-1532629345422-7515f3d16bb6?auto=format&fit=crop&w=500&q=70\" alt=\"Christian charity outreach image 14\" loading=\"lazy\"></figure>\n<figure class=\"tinker-card\"><img src=\"https://images.unsplash.com/photo-1559024094-4a1e4495c3c1?auto=format&fit=crop&w=500&q=70\" alt=\"Christian charity outreach image 15\" loading=\"lazy\"></figure>\n<figure class=\"tinker-card\"><img src=\"https://images.unsplash.com/photo-1544027993-37dbfe43562a?auto=format&fit=crop&w=500&q=70\" alt=\"Christian charity outreach image 16\" loading=\"lazy\"></figure>\n<figure class=\"tinker-card\"><img src=\"https://images.unsplash.com/photo-1478476868527-002ae3f3e159?auto=format&fit=crop&w=500&q=70\" alt=\"Christian charity outreach image 17\" loading=\"lazy\"></figure>\n<figure class=\"tinker-card\"><img src=\"https://images.unsplash.com/photo-1551836022-deb4988cc6c0?auto=format&fit=crop&w=500&q=70\" alt=\"Christian charity outreach image 18\" loading=\"lazy\"></figure>\n<figure class=\"tinker-card\"><img src=\"https://images.unsplash.com/photo-1529333166437-7750a6dd5a70?auto=format&fit=crop&w=500&q=70\" alt=\"Christian charity outreach image 19\" loading=\"lazy\"></figure>\n<figure class=\"tinker-card\"><img src=\"https://images.unsplash.com/photo-1503676260728-1c00da094a0b?auto=format&fit=crop&w=500&q=70\" alt=\"Christian charity outreach image 20\" loading=\"lazy\"></figure>\n<figure class=\"tinker-card\"><img src=\"https://images.unsplash.com/photo-1542810634-71277d95dcbb?auto=format&fit=crop&w=500&q=70\" alt=\"Christian charity outreach image 21\" loading=\"lazy\"></figure>\n<figure class=\"tinker-card\"><img src=\"https://images.unsplash.com/photo-1516383607781-913a19294fd1?auto=format&fit=crop&w=500&q=70\" alt=\"Christian charity outreach image 22\" loading=\"lazy\"></figure>\n<figure class=\"tinker-card\"><img src=\"https://images.unsplash.com/photo-1491438590914-bc09fcaaf77a?auto=format&fit=crop&w=500&q=70\" alt=\"Christian charity outreach image 23\" loading=\"lazy\"></figure>\n<figure class=\"tinker-card\"><img src=\"https://images.unsplash.com/photo-1507537297725-24a1c029d3ca?auto=format&fit=crop&w=500&q=70\" alt=\"Christian charity outreach image 24\" loading=\"lazy\"></figure>\n<figure class=\"tinker-card\"><img src=\"https://images.unsplash.com/photo-1522202176988-66273c2fd55f?auto=format&fit=crop&w=500&q=70\" alt=\"Christian charity outreach image 25\" loading=\"lazy\"></figure>\n<figure class=\"tinker-card\"><img src=\"https://images.unsplash.com/photo-1526256262350-7da7584cf5eb?auto=format&fit=crop&w=500&q=70\" alt=\"Christian charity outreach image 26\" loading=\"lazy\"></figure>\n<figure class=\"tinker-card\"><img src=\"https://images.unsplash.com/photo-1517486808906-6ca8b3f04846?auto=format&fit=crop&w=500&q=70\" alt=\"Christian charity outreach image 27\" loading=\"lazy\"></figure>\n<figure class=\"tinker-card\"><img src=\"https://images.unsplash.com/photo-1497366754035-f200968a6e72?auto=format&fit=crop&w=500&q=70\" alt=\"Christian charity outreach image 28\" loading=\"lazy\"></figure></div><div class=\"hero-note\"><strong>International giving:</strong> churches, Christian families, ministries, and compassionate supporters can fund one-time, monthly, or yearly outreach.</div></div>\n</div></section>\n<section class=\"section\"><div class=\"container grid grid-4\">\n<div class=\"card stat reveal\"><strong class=\"counter\" data-target=\"12800\" data-suffix=\"+\">0</strong><span>Children Reached</span></div>\n<div class=\"card stat reveal\"><strong class=\"counter\" data-target=\"95000\" data-suffix=\"+\">0</strong><span>Meals Shared</span></div>\n<div class=\"card stat reveal\"><strong class=\"counter\" data-target=\"340\" data-suffix=\"+\">0</strong><span>Care Camps</span></div>\n<div class=\"card stat reveal\"><strong class=\"counter\" data-target=\"42\" data-suffix=\"+\">0</strong><span>Donor Countries</span></div>\n</div></section>\n<section class=\"section\"><div class=\"container\"><div class=\"section-head\"><div><p class=\"eyebrow\">Our ministry work</p><h2>Simple programs with clear purpose.</h2></div><p>We serve with prayer, compassion, dignity, and accountability. Our doors are open to every person in need, while our values are rooted in Christian love and service.</p></div><div class=\"grid grid-3\">\n<div class=\"card reveal\"><div class=\"program-icon\">\ud83d\udcd6</div><h3>Faith & Education</h3><p>School supplies, tutoring, Bible-friendly mentoring, and child sponsorship.</p></div>\n<div class=\"card reveal\"><div class=\"program-icon\">\ud83e\udd32</div><h3>Food & Family Care</h3><p>Monthly food kits, widow support, child welfare, and home visits.</p></div>\n<div class=\"card reveal\"><div class=\"program-icon\">\ud83d\udd4a\ufe0f</div><h3>Relief & Healing</h3><p>Emergency relief, healthcare camps, counseling support, and restoration.</p></div>\n</div></div></section>\n<section class=\"section\"><div class=\"container grid grid-2\"><div class=\"card\"><p class=\"eyebrow\">Prayer and partnership</p><h2>Churches can partner with us.</h2><p>Partner churches can sponsor children, support village outreach, fund healthcare camps, provide Bible resources, or organize volunteer teams.</p><a class=\"btn btn-soft\" href=\"/contact\">Partner With Us</a></div><div class=\"card\"><p class=\"eyebrow\">Giving impact</p><h2>Small giving can become real care.</h2><p><strong>$10</strong> school supplies \u00b7 <strong>$25</strong> family food kit \u00b7 <strong>$50</strong> healthcare support \u00b7 <strong>$100</strong> child and family care.</p><a class=\"btn btn-primary\" href=\"/donate\">Start Funding</a></div></div></section>\n<section class=\"section\"><div class=\"container\"><div class=\"section-head\"><div><p class=\"eyebrow\">Current projects</p><h2>Donation-ready campaigns.</h2></div><a class=\"btn btn-soft\" href=\"/projects\">View Projects</a></div><div class=\"grid grid-3\">\n<article class=\"card project-card reveal\"><img src=\"https://images.unsplash.com/photo-1503676260728-1c00da094a0b?auto=format&fit=crop&w=1000&q=80\" alt=\"Students learning\"><div class=\"project-body\"><span class=\"badge\">Education</span><h3>Bright Futures Learning Center</h3><p>Serving children with tutoring, meals, and digital access.</p><div class=\"progress\"><span style=\"width:68%\"></span></div></div></article>\n<article class=\"card project-card reveal\"><img src=\"https://images.unsplash.com/photo-1584515933487-779824d29309?auto=format&fit=crop&w=1000&q=80\" alt=\"Healthcare outreach\"><div class=\"project-body\"><span class=\"badge\">Healthcare</span><h3>Village Health Outreach</h3><p>Basic health camps, medicines, and family care.</p><div class=\"progress\"><span style=\"width:54%\"></span></div></div></article>\n<article class=\"card project-card reveal\"><img src=\"https://images.unsplash.com/photo-1593113598332-cd288d649433?auto=format&fit=crop&w=1000&q=80\" alt=\"Relief supplies\"><div class=\"project-body\"><span class=\"badge\">Relief</span><h3>Emergency Food Response</h3><p>Food kits and hygiene support during urgent needs.</p><div class=\"progress\"><span style=\"width:82%\"></span></div></div></article>\n</div></div></section>\n<section class=\"section\"><div class=\"container grid grid-2\"><div><p class=\"eyebrow\">Supporter stories</p><h2>Faithful giving. Clear reports.</h2><p class=\"lead\">We share field updates so donors can see how generosity becomes meals, school support, medicine, and hope.</p></div><div id=\"testimonialSlider\"></div></div></section>\n<section class=\"section\"><div class=\"container cta-band reveal\"><p class=\"eyebrow\">Join the mission</p><h2>Give once, monthly, or yearly.</h2><p>Support children, families, healthcare, education, Bible resources, and emergency relief through secure PayPal giving.</p><div class=\"hero-actions\"><a class=\"btn btn-gold\" href=\"/donate\">Donate Securely</a><a class=\"btn btn-soft\" href=\"/contact\">Contact Ministry Team</a></div></div></section>\n<section class=\"section\"><div class=\"container grid grid-2\"><div><h2>Questions</h2><div class=\"faq-item\"><button class=\"faq-question\">Is this Christian-friendly?<span>+</span></button><div class=\"faq-answer\">Yes. The work is inspired by Christian love, prayer, compassion, and service while helping people from all backgrounds.</div></div><div class=\"faq-item\"><button class=\"faq-question\">Can I choose funding purpose?<span>+</span></button><div class=\"faq-answer\">Yes. Choose Education, Healthcare, Child Welfare, General Fund, or Emergency Relief.</div></div></div><form id=\"newsletterForm\" class=\"card form\"><h3>Newsletter</h3><p>Receive prayer updates, field stories, and giving reports.</p><input class=\"input\" type=\"email\" placeholder=\"Email address\" required><button class=\"btn btn-primary\">Subscribe</button></form></div></section>\n";
+function resolveImg(src){
+  if(!src) return '';
+  return src.startsWith('http') ? src : `${API_URL}${src}`;
+}
 
-export default function Home() {
-  return <PageHtml html={html} />;
+export default function Home(){
+  const { data } = useContent();
+  const hero=data.hero||{};
+  const impact=data.impact||[];
+  const programs=data.programs||[];
+  const projects=(data.projects||[]).slice(0,3);
+  const testimonials=data.testimonials||[];
+  const [lightbox,setLightbox]=useState(null);
+
+  useEffect(()=>{
+    const obs=new IntersectionObserver(es=>es.forEach(e=> e.isIntersecting && e.target.classList.add('visible')),{threshold:0.12});
+    document.querySelectorAll('.reveal').forEach(el=>obs.observe(el));
+    return ()=>obs.disconnect();
+  },[data]);
+
+  return <>
+    <section className="hero"><div className="container hero-grid">
+      <div className="reveal">
+        <p className="eyebrow">{hero.eyebrow || 'Faith • Hope • Service'}</p>
+        <h1>{hero.title}</h1>
+        <p className="lead">{hero.subtitle}</p>
+        {data.org?.heroScripture && <div className="scripture-box" style={{marginTop:14}}>{data.org.heroScripture}</div>}
+        <div className="hero-actions">
+          <Link className="btn btn-primary" to="/donate">{hero.ctaPrimary || 'Donate Now'}</Link>
+          <Link className="btn btn-soft" to="/volunteer">{hero.ctaSecondary || 'Serve as Volunteer'}</Link>
+        </div>
+        <div className="trust-strip">
+          <span>🔒 PayPal Verified</span>
+          <span>✓ Tax Receipts</span>
+          <span>♥ 12k+ Lives Touched</span>
+        </div>
+      </div>
+      <div className="reveal">
+        <div className="hero-tinker" aria-label="Ministry images">
+          {(hero.images||[]).slice(0,6).map((src,i)=> <figure key={i} className="tinker-card"><img src={resolveImg(src)} alt={`HopeBridge ministry ${i+1}`} loading="lazy"/></figure>)}
+        </div>
+        <p className="hero-note">Every gift is stewarded with integrity — education, healthcare, food, and emergency relief for families worldwide.</p>
+      </div>
+    </div></section>
+
+    <section className="section"><div className="container">
+      <div className="grid grid-4">
+        {impact.map((s,i)=> <div key={i} className="card stat reveal">
+          <strong className="counter" data-target={s.value}>{s.value.toLocaleString()}{s.suffix}</strong>
+          <span>{s.label}</span>
+        </div>)}
+      </div>
+    </div></section>
+
+    <section className="section"><div className="container">
+      <div className="section-head">
+        <div><p className="eyebrow">What we do</p><h2>Five pathways to lasting hope</h2><p>Practical, locally-led programs rooted in Christian compassion — open to all.</p></div>
+        <Link className="btn btn-soft" to="/programs">Explore Programs →</Link>
+      </div>
+      <div className="grid grid-3">
+        {programs.map(p=> <div key={p.key} className="card reveal">
+          <div className="program-icon">{p.icon}</div>
+          <h3>{p.title}</h3>
+          <p className="small-note">{p.description}</p>
+          {p.image && <img src={resolveImg(p.image)} alt={p.title} style={{width:'100%',height:140,objectFit:'cover',borderRadius:10,marginTop:10,border:'1px solid var(--border)'}}/>}
+          <Link to={`/programs#${p.key}`} className="small-note" style={{color:'var(--green)',fontWeight:700,marginTop:8,display:'inline-block'}}>Learn more →</Link>
+        </div>)}
+      </div>
+    </div></section>
+
+    <section className="section section-muted"><div className="container">
+      <div className="section-head">
+        <div><p className="eyebrow">Current impact</p><h2>Fund a project, follow its story</h2><p>Transparent progress, photos, and updates for every campaign.</p></div>
+        <Link className="btn btn-primary" to="/donate">Fund a Project</Link>
+      </div>
+      <div className="grid grid-3">
+        {projects.map((pr,i)=> <article key={i} className="card project-card reveal">
+          <img src={resolveImg(pr.image)} alt={pr.title}/>
+          <div className="project-body">
+            <span className="badge">{pr.status} • {pr.category}</span>
+            <h3 style={{marginTop:8}}>{pr.title}</h3>
+            <p className="small-note">{pr.description}</p>
+            <div className="progress"><span style={{width:`${pr.progress}%`}}/></div>
+            <p className="small-note" style={{marginTop:6}}><strong>{pr.progress}% funded</strong></p>
+          </div>
+        </article>)}
+      </div>
+    </div></section>
+
+    <section className="section"><div className="container">
+      <div className="grid grid-2">
+        <div className="cta-band reveal">
+          <div>
+            <h3 style={{margin:0}}>Give monthly — sustain a family’s breakthrough</h3>
+            <p className="small-note" style={{margin:'6px 0 0'}}>Join faithful monthly givers. Cancel anytime. PayPal secure.</p>
+          </div>
+          <Link className="btn btn-primary" to="/donate">Start Monthly Giving</Link>
+        </div>
+        <div className="card reveal">
+          <h3>Why givers trust HopeBridge</h3>
+          <ul className="small-note" style={{lineHeight:1.8}}>
+            <li>✓ Field reporting with photos & receipts</li>
+            <li>✓ PayPal buyer protection + instant email receipt</li>
+            <li>✓ 100% of designated gifts to program (ops covered separately)</li>
+            <li>✓ Prayerful & audited stewardship</li>
+          </ul>
+          <Link to="/about" className="btn btn-soft" style={{marginTop:10}}>About our accountability →</Link>
+        </div>
+      </div>
+    </div></section>
+
+    <section className="section"><div className="container">
+      <div className="section-head"><div><p className="eyebrow">Voices</p><h2>Stories of hope</h2></div></div>
+      <div className="grid grid-3">
+        {testimonials.map((t,i)=> <div key={i} className="card testimonial reveal">
+          <p style={{fontStyle:'italic',color:'var(--muted)'}}>“{t.quote}”</p>
+          <strong style={{fontSize:'.9rem'}}>{t.name}</strong>
+          <span className="small-note">{t.role}</span>
+        </div>)}
+      </div>
+    </div></section>
+
+    <section className="section"><div className="container">
+      <div className="card reveal" style={{textAlign:'center',padding:'28px 20px'}}>
+        <p className="eyebrow">Scripture</p>
+        <h2 style={{maxWidth:700,margin:'0 auto 10px'}}>{data.org?.donationScripture || 'It is more blessed to give than to receive — Acts 20:35'}</h2>
+        <p className="small-note">Your gift today is a prayer in action.</p>
+        <Link className="btn btn-gold" to="/donate" style={{marginTop:12}}>Donate in 60 seconds</Link>
+      </div>
+    </div></section>
+  </>;
 }

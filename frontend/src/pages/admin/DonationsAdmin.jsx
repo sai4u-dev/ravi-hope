@@ -1,0 +1,35 @@
+import { useEffect, useState } from 'react';
+import { apiGet } from '../../api.js';
+
+export default function DonationsAdmin(){
+  const [data,setData]=useState({items:[],total:0,page:1,pages:1});
+  const [page,setPage]=useState(1);
+  const [err,setErr]=useState('');
+  const load=()=> apiGet(`/api/admin/donations?page=${page}&limit=20`).then(setData).catch(e=>setErr(e.message));
+  useEffect(()=>{ load(); },[page]);
+  return <>
+    <div className="admin-topbar"><h1 style={{margin:0}}>Donations</h1><button className="btn" onClick={load}>Refresh</button></div>
+    {err && <p style={{color:'#c0392b'}}>{err}</p>}
+    <div className="admin-card" style={{overflow:'auto'}}>
+      <table className="admin-table">
+        <thead><tr><th>Date</th><th>Donor</th><th>Amount</th><th>Purpose</th><th>Status</th><th>PayPal</th></tr></thead>
+        <tbody>
+          {data.items.map(d=> <tr key={d._id}>
+            <td>{new Date(d.createdAt).toLocaleString()}</td>
+            <td><strong>{d.donorName}</strong><br/><span className="small-note">{d.donorEmail}<br/>{d.donorPhone}</span></td>
+            <td><strong>${d.amount}</strong> {d.currency} <br/><span className="small-note">{d.frequency}</span></td>
+            <td>{d.purpose}</td>
+            <td><span className={`pill ${d.status==='completed'||d.status==='active'?'pill-success':''}`}>{d.status}</span></td>
+            <td><span className="small-note">{d.paypalOrderId||d.paypalSubscriptionId||'—'}<br/>{d.paypalCaptureId||''}</span></td>
+          </tr>)}
+          {!data.items.length && <tr><td colSpan={6} className="small-note" style={{textAlign:'center',padding:20}}>No donations yet. Test with PayPal sandbox.</td></tr>}
+        </tbody>
+      </table>
+      <div style={{display:'flex',gap:8,marginTop:12,alignItems:'center'}}>
+        <button className="btn" disabled={page<=1} onClick={()=>setPage(p=>p-1)}>Prev</button>
+        <span className="small-note">Page {data.page} of {data.pages} • {data.total} total</span>
+        <button className="btn" disabled={page>=data.pages} onClick={()=>setPage(p=>p+1)}>Next</button>
+      </div>
+    </div>
+  </>;
+}

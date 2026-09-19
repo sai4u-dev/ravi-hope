@@ -1,7 +1,20 @@
-import PageHtml from '../PageHtml.jsx';
+import { useContent } from '../context/ContentContext.jsx';
 
-const html = "<section class=\"hero\"><div class=\"container\"><p class=\"eyebrow\">News & Events</p><h1>Latest updates and upcoming gatherings.</h1></div></section><section class=\"section\"><div class=\"container grid grid-3\"><article class=\"card\"><span class=\"badge\">Update</span><h3>New scholarship cycle opens for 250 students</h3><p>Applications are open for our next education sponsorship cycle across three districts.</p></article><article class=\"card\"><span class=\"badge\">Event</span><h3>Global Compassion Sunday</h3><p>Churches, donors, and partners worldwide gather online for stories and giving.</p></article><article class=\"card\"><span class=\"badge\">Report</span><h3>Annual impact report now available</h3><p>Download the annual summary of projects, finances, partners, and audited outcomes.</p><a href=\"reports/annual-report-placeholder.pdf\">Download PDF</a></article></div></section>";
-
-export default function News() {
-  return <PageHtml html={html} />;
+export default function News(){
+  const { data } = useContent();
+  const news=data.news||[];
+  const faqs=data.faqs||[];
+  return <>
+    <section className="hero"><div className="container"><p className="eyebrow">Updates</p><h1>News, reports, and prayer letters</h1><p className="lead">Stewardship means timely, honest communication with every giver.</p></div></section>
+    <section className="section"><div className="container grid grid-3">
+      {news.map((n,i)=> <article key={i} className="card reveal"><span className="badge">{n.type} • {n.date}</span><h3 style={{marginTop:8}}>{n.title}</h3><p className="small-note">{n.excerpt}</p></article>)}
+      {!news.length && <p className="small-note">No news yet. Publish from Admin → Content → News.</p>}
+    </div></section>
+    <section className="section"><div className="container">
+      <h2>Frequently asked</h2>
+      <div style={{maxWidth:760}}>
+        {faqs.map((f,i)=> <details key={i} className="card" style={{marginBottom:10}}><summary style={{fontWeight:700,cursor:'pointer'}}>{f.q}</summary><p className="small-note" style={{marginTop:8}}>{f.a}</p></details>)}
+      </div>
+    </div></section>
+  </>;
 }
