@@ -5,95 +5,426 @@ import { requireAuth } from '../middleware/auth.js';
 const router = express.Router();
 
 const DEFAULT_DATA = {
-  org: {
-    name: "HopeBridge International",
-    tagline: "Serving with faith, compassion, prayer, and practical care.",
-    email: "hello@hopebridge.org",
-    phone: "+1 (555) 018-2040",
-    whatsapp: "+15550182040",
-    address: "120 Grace Avenue, Global Outreach District",
-    socials: { facebook: "#", instagram: "#", x: "#", linkedin: "#", youtube: "#" },
-    logoText: "HopeBridge",
-    biblePdfUrl: "https://dn760103.eu.archive.org/0/items/NewRevisedStandardVersionBible/New%20Revised%20Standard%20Version%20Bible.pdf",
-    heroScripture: "Let all that you do be done in love. — 1 Corinthians 16:14",
-    donationScripture: "It is more blessed to give than to receive. — Acts 20:35",
+  "org": {
+    "name": "Dwell For Christ",
+    "fullName": "Dwell For Christ — Hope to Millions | South India Mission",
+    "tagline": "Preaching the gospel where Christ is not known... — Romans 15:20",
+    "shortTagline": "Hope to Millions Ministry, South India",
+    "email": "southindiamission@gmail.com",
+    "email2": "dwellforchrist@gmail.com",
+    "phone": "+91-9182580729",
+    "phone2": "+91-9885674515",
+    "whatsapp": "919182580729",
+    "address": "Pathamaguluru Village, Santhamaguluru Mandal, Prakasam District, Andhra Pradesh, South India — Pin Code 523302",
+    "mapShort": "Pathamaguluru, Prakasam District, Andhra Pradesh 523302",
+    "facebook": "http://www.facebook.com/roony.talluri",
+    "socials": {
+      "facebook": "http://www.facebook.com/roony.talluri",
+      "instagram": "#",
+      "x": "#",
+      "linkedin": "#",
+      "youtube": "#"
+    },
+    "logoText": "Dwell For Christ",
+    "biblePdfUrl": "https://dn760103.eu.archive.org/0/items/NewRevisedStandardVersionBible/New%20Revised%20Standard%20Version%20Bible.pdf",
+    "heroScripture": "For I was hungry and you gave me something to eat, I was thirsty and you gave me something to drink... — Matthew 25:35-36",
+    "donationScripture": "The gospel shall be preached in all the world for a witness unto all nations. — Matthew 24:14"
   },
-  hero: {
-    eyebrow: "Faith • Hope • Service",
-    title: "Sharing Christ-like compassion through practical help.",
-    subtitle: "HopeBridge International serves children, widows, families, and communities through education, healthcare, food support, prayerful care, and emergency relief.",
-    ctaPrimary: "Donate Now",
-    ctaSecondary: "Serve as Volunteer",
-    images: [
-      "https://images.unsplash.com/photo-1469571486292-0ba58a3f068b?auto=format&fit=crop&w=500&q=70",
-      "https://images.unsplash.com/photo-1509099836639-18ba1795216d?auto=format&fit=crop&w=500&q=70",
+  "hero": {
+    "eyebrow": "South India Mission • Since 1980s • Prakasam District, Andhra Pradesh",
+    "title": "Dwell For Christ — preaching where Christ is not yet known.",
+    "subtitle": "Founded by Talluri Joseph in the 1980s and carried forward by Talluri Suresh Paul & Talluri Roni Joseph. We plant churches, drill bore wells, feed the hungry, clothe the poor, equip widows, give Bibles and train pastors across tribal and remote villages.",
+    "ctaPrimary": "Donate Now",
+    "ctaSecondary": "Explore Our Mission",
+    "images": [
       "https://images.unsplash.com/photo-1488521787991-ed7bbaae773c?auto=format&fit=crop&w=500&q=70",
+      "https://images.unsplash.com/photo-1509099836639-18ba1795216d?auto=format&fit=crop&w=500&q=70",
+      "https://images.unsplash.com/photo-1469571486292-0ba58a3f068b?auto=format&fit=crop&w=500&q=70",
       "https://images.unsplash.com/photo-1593113598332-cd288d649433?auto=format&fit=crop&w=500&q=70",
-      "https://images.unsplash.com/photo-1584515933487-779824d29309?auto=format&fit=crop&w=500&q=70",
-      "https://images.unsplash.com/photo-1497633762265-9d179a990aa6?auto=format&fit=crop&w=500&q=70"
+      "https://images.unsplash.com/photo-1541919329513-35f7af297129?auto=format&fit=crop&w=500&q=70",
+      "https://images.unsplash.com/photo-1503676260728-1c00da094a0b?auto=format&fit=crop&w=500&q=70"
     ]
   },
-  impact: [
-    { label: "Children Supported", value: 12800, suffix: "+" },
-    { label: "Meals Delivered", value: 95000, suffix: "+" },
-    { label: "Medical Camps", value: 340, suffix: "+" },
-    { label: "Countries Donating", value: 42, suffix: "+" },
+  "pillars": [
+    "Love God",
+    "Connect Poor",
+    "Feed Hungry",
+    "Spread the Word"
   ],
-  programs: [
-    { key: "education", title: "Education", icon: "📚", description: "Scholarships, school supplies, digital learning, and mentoring for children.", image: "https://images.unsplash.com/photo-1497633762265-9d179a990aa6?auto=format&fit=crop&w=1000&q=80" },
-    { key: "healthcare", title: "Healthcare", icon: "⚕️", description: "Mobile clinics, medicine support, health awareness, and emergency care.", image: "https://images.unsplash.com/photo-1576091160550-2173dba999ef?auto=format&fit=crop&w=1000&q=80" },
-    { key: "children", title: "Child Welfare", icon: "🧒", description: "Nutrition, protection, counseling, and safe spaces for vulnerable children.", image: "https://images.unsplash.com/photo-1488521787991-ed7bbaae773c?auto=format&fit=crop&w=1000&q=80" },
-    { key: "community", title: "Community Development", icon: "🤝", description: "Clean water, livelihood training, women empowerment, and local resilience.", image: "https://images.unsplash.com/photo-1469571486292-0ba58a3f068b?auto=format&fit=crop&w=1000&q=80" },
-    { key: "relief", title: "Emergency Relief", icon: "🕊️", description: "Fast response for food, shelter, trauma care, and rebuilding after crises.", image: "https://images.unsplash.com/photo-1593113598332-cd288d649433?auto=format&fit=crop&w=1000&q=80" },
+  "serviceTimes": [
+    {
+      "day": "Sunday",
+      "items": [
+        "9:30 AM – 10:30 AM Sunday School",
+        "12:00 PM – 2:00 PM Inaugural Service"
+      ]
+    },
+    {
+      "day": "Wednesday",
+      "items": [
+        "5:30 AM – 6:30 AM Bible Study",
+        "7:00 PM – 8:00 PM Teen Church"
+      ]
+    }
   ],
-  projects: [
-    { title: "Bright Futures Learning Center", status: "Current", category: "Education", progress: 68, image: "https://images.unsplash.com/photo-1503676260728-1c00da094a0b?auto=format&fit=crop&w=1200&q=80", description: "A safe learning hub serving 400 children with tutoring, meals, and digital access." },
-    { title: "Village Health Outreach", status: "Current", category: "Healthcare", progress: 54, image: "https://images.unsplash.com/photo-1584515933487-779824d29309?auto=format&fit=crop&w=1200&q=80", description: "Monthly mobile clinics offering checkups, medicines, and maternal health support." },
-    { title: "Emergency Food Response", status: "Current", category: "Emergency Relief", progress: 82, image: "https://images.unsplash.com/photo-1488521787991-ed7bbaae773c?auto=format&fit=crop&w=1200&q=80", description: "Rapid delivery of family food kits and hygiene supplies during disaster situations." },
-    { title: "Clean Water Well Program", status: "Completed", category: "Community Development", progress: 100, image: "https://images.unsplash.com/photo-1541919329513-35f7af297129?auto=format&fit=crop&w=1200&q=80", description: "Completed wells and sanitation training for three rural communities." },
+  "impact": [
+    {
+      "label": "Villages Reached",
+      "value": 120,
+      "suffix": "+"
+    },
+    {
+      "label": "Bore Wells Gifted",
+      "value": 48,
+      "suffix": "+"
+    },
+    {
+      "label": "Bibles Distributed",
+      "value": 15000,
+      "suffix": "+"
+    },
+    {
+      "label": "Families Clothed & Fed",
+      "value": 25000,
+      "suffix": "+"
+    }
   ],
-  testimonials: [
-    { name: "Mary Johnson", role: "Monthly Donor, UK", quote: "The updates are transparent, prayerful, and practical. I know exactly how my giving is helping families." },
-    { name: "Pastor Daniel Kim", role: "Partner Organization", quote: "HopeBridge works with humility and excellence. Their field teams are deeply trusted by local communities." },
-    { name: "Amina Yusuf", role: "Program Beneficiary", quote: "My children returned to school and received meals every week. It changed our home with hope." },
+  "programs": [
+    {
+      "key": "bore-wells",
+      "title": "Bore Wells — Clean Water",
+      "icon": "💧",
+      "description": "Free bore wells for poor churches & villages in Andhra Pradesh. Water is life — your gift gives hundreds safe water.",
+      "image": "https://images.unsplash.com/photo-1541919329513-35f7af297129?auto=format&fit=crop&w=1000&q=80"
+    },
+    {
+      "key": "blankets",
+      "title": "Blankets & Winter Relief",
+      "icon": "🧣",
+      "description": "Blankets, mosquito nets and sweaters for elderly, widows, orphans and remote tribal families each winter.",
+      "image": "https://images.unsplash.com/photo-1593113598332-cd288d649433?auto=format&fit=crop&w=1000&q=80"
+    },
+    {
+      "key": "children",
+      "title": "Children & Orphan Care",
+      "icon": "🧒",
+      "description": "Food, clothing, shelter, schooling and love for orphans, poor and daily-labour families. Many church members are children in need.",
+      "image": "https://images.unsplash.com/photo-1488521787991-ed7bbaae773c?auto=format&fit=crop&w=1000&q=80"
+    },
+    {
+      "key": "bibles",
+      "title": "Telugu Bibles",
+      "icon": "📖",
+      "description": "Bibles for the poor, elderly, widows, handicapped and newly baptized believers who cannot afford one.",
+      "image": "https://images.unsplash.com/photo-1504052434569-70ad5836ab65?auto=format&fit=crop&w=1000&q=80"
+    },
+    {
+      "key": "sewing",
+      "title": "Sewing Machines for Widows",
+      "icon": "🧵",
+      "description": "A sewing machine gives a destitute widow dignity — repair clothes, earn a living, support her children.",
+      "image": "https://images.unsplash.com/photo-1558769132-cb1aea458c5e?auto=format&fit=crop&w=1000&q=80"
+    },
+    {
+      "key": "church-work",
+      "title": "Church Planting & Village Work",
+      "icon": "⛪",
+      "description": "Gospel to unreached places, strengthening churches spiritually and morally, serving orphans, poor and labourers.",
+      "image": "https://images.unsplash.com/photo-1438032005730-c779502df39b?auto=format&fit=crop&w=1000&q=80"
+    },
+    {
+      "key": "conference",
+      "title": "Pastors Bible Conference",
+      "icon": "🤝",
+      "description": "Unity, training and deepening of God's Word so pastors better serve communities and spread salvation.",
+      "image": "https://images.unsplash.com/photo-1475721027785-f74eccf877e2?auto=format&fit=crop&w=1000&q=80"
+    }
   ],
-  gallery: [
-    { category: "education", src: "https://images.unsplash.com/photo-1497633762265-9d179a990aa6?auto=format&fit=crop&w=1000&q=80", alt: "Children studying in a classroom" },
-    { category: "healthcare", src: "https://images.unsplash.com/photo-1576091160550-2173dba999ef?auto=format&fit=crop&w=1000&q=80", alt: "Healthcare volunteer assisting patient" },
-    { category: "children", src: "https://images.unsplash.com/photo-1488521787991-ed7bbaae773c?auto=format&fit=crop&w=1000&q=80", alt: "Children receiving community support" },
-    { category: "community", src: "https://images.unsplash.com/photo-1469571486292-0ba58a3f068b?auto=format&fit=crop&w=1000&q=80", alt: "Community volunteers working together" },
-    { category: "relief", src: "https://images.unsplash.com/photo-1593113598332-cd288d649433?auto=format&fit=crop&w=1000&q=80", alt: "Emergency relief supplies" },
-    { category: "education", src: "https://images.unsplash.com/photo-1523050854058-8df90110c9f1?auto=format&fit=crop&w=1000&q=80", alt: "Graduating students celebrating" },
+  "projects": [
+    {
+      "title": "Bore Wells for Churches & Villages",
+      "status": "Current",
+      "category": "Bore Wells",
+      "progress": 72,
+      "image": "https://images.unsplash.com/photo-1541919329513-35f7af297129?auto=format&fit=crop&w=1200&q=80",
+      "description": "Water is life, yet many have no clean water. We drill free bore wells for needy churches in Andhra Pradesh. Contact us to sponsor a well."
+    },
+    {
+      "title": "Winter Blankets, Nets & Sweaters",
+      "status": "Current",
+      "category": "Blankets",
+      "progress": 64,
+      "image": "https://images.unsplash.com/photo-1593113598332-cd288d649433?auto=format&fit=crop&w=1200&q=80",
+      "description": "Each winter we visit elderly, widows, orphans and tribal hamlets with blankets, mosquito nets and sweaters — plus the Word of God. New or used clothes welcome."
+    },
+    {
+      "title": "Care for Children, Orphans & Elderly",
+      "status": "Current",
+      "category": "Children",
+      "progress": 58,
+      "image": "https://images.unsplash.com/photo-1488521787991-ed7bbaae773c?auto=format&fit=crop&w=1200&q=80",
+      "description": "Food, clothing, shelter and schooling for orphans, poor children and elderly. Evangelizing the unreached, caring for persecuted Christians."
+    },
+    {
+      "title": "Telugu Bibles for New Believers",
+      "status": "Current",
+      "category": "Bibles",
+      "progress": 81,
+      "image": "https://images.unsplash.com/photo-1504052434569-70ad5836ab65?auto=format&fit=crop&w=1200&q=80",
+      "description": "Everyone deserves a Bible. We give Telugu Bibles to the poor, aged, widows, handicapped and newly baptized. Help bring hope through your donation."
+    },
+    {
+      "title": "Sewing Machines for Widows",
+      "status": "Current",
+      "category": "Sewing Machines",
+      "progress": 47,
+      "image": "https://images.unsplash.com/photo-1558769132-cb1aea458c5e?auto=format&fit=crop&w=1200&q=80",
+      "description": "Widows left without support receive a sewing machine — a way to repair clothes and earn a living by sewing for others."
+    },
+    {
+      "title": "Village Church Work & Outreach",
+      "status": "Current",
+      "category": "Church Work",
+      "progress": 69,
+      "image": "https://images.unsplash.com/photo-1438032005730-c779502df39b?auto=format&fit=crop&w=1200&q=80",
+      "description": "Following God's righteousness to unreached places. Strengthening the Lord's work spiritually and morally among orphans, poor and labourers."
+    },
+    {
+      "title": "Pastors Bible Conference",
+      "status": "Completed",
+      "category": "Bible Conference",
+      "progress": 100,
+      "image": "https://images.unsplash.com/photo-1475721027785-f74eccf877e2?auto=format&fit=crop&w=1200&q=80",
+      "description": "Pastors sharpen skills, deepen understanding of God's Word and unite to serve communities and spread salvation. Completed with joy — next edition planned."
+    }
   ],
-  news: [
-    { title: "New scholarship cycle opens for 250 students", date: "2026-06-10", type: "Update", excerpt: "Applications are open for our next education sponsorship cycle across three districts." },
-    { title: "Global Compassion Sunday", date: "2026-07-21", type: "Event", excerpt: "Churches, donors, and partners worldwide gather online for stories and giving." },
-    { title: "Annual impact report now available", date: "2026-05-22", type: "Report", excerpt: "Download the annual summary of projects, finances, partners, and audited outcomes." },
+  "beliefs": [
+    {
+      "title": "Faith in God",
+      "verse": "2 Corinthians 5:7 — For we walk by faith, not by sight.",
+      "desc": "We trust God as ultimate source of wisdom, guidance and provision, seeking His will in all things."
+    },
+    {
+      "title": "Honesty & Integrity",
+      "verse": "Proverbs 11:3 — The integrity of the upright guides them.",
+      "desc": "We do ministry with transparency, fairness and ethical conduct toward donors, partners and villagers."
+    },
+    {
+      "title": "Service & Stewardship",
+      "verse": "1 Peter 4:10 — Use whatever gift you have received to serve others.",
+      "desc": "Like Jesus the servant-leader, we steward talents, time and finances to serve the least."
+    },
+    {
+      "title": "Love & Compassion",
+      "verse": "John 13:34 — Love one another. As I have loved you, so you must love one another.",
+      "desc": "Empathy, kindness and forgiveness — reflecting God's unconditional love to tribal and poor families."
+    },
+    {
+      "title": "Excellence & Diligence",
+      "verse": "Colossians 3:23 — Whatever you do, work at it with all your heart, as working for the Lord.",
+      "desc": "Our bore wells, Bibles, conferences and relief are done with best effort as offering to God."
+    },
+    {
+      "title": "Humility & Teachability",
+      "verse": "Proverbs 15:33 — Humility comes before honor.",
+      "desc": "We keep learning, welcome correction and seek wisdom from pastors, elders and partners."
+    },
+    {
+      "title": "Gratitude & Contentment",
+      "verse": "1 Thessalonians 5:18 — Give thanks in all circumstances.",
+      "desc": "Content, thankful, free from greed — acknowledging God's provision in scarcity and abundance."
+    },
+    {
+      "title": "Unity & Collaboration",
+      "verse": "Psalm 133:1 — How good and pleasant it is when God's people live together in unity!",
+      "desc": "We build with individual members, ministries, congregations and unreached villages together."
+    },
+    {
+      "title": "Perseverance & Resilience",
+      "verse": "Galatians 6:9 — Let us not become weary in doing good...",
+      "desc": "Through loss, hardship and discrimination since 1987, we press on trusting God's faithfulness."
+    },
+    {
+      "title": "Hope & Eternal Perspective",
+      "verse": "Romans 15:13 — May the God of hope fill you with all joy and peace...",
+      "desc": "Our work is temporary, our hope eternal — preparing the bride for Christ's return."
+    }
   ],
-  faqs: [
-    { q: "Are donations tax-deductible?", a: "Tax treatment depends on your country. Please consult your local tax advisor. We can provide official receipts for all completed donations." },
-    { q: "Can I choose where my donation goes?", a: "Yes. Choose Education, Healthcare, Child Welfare, General Fund, or Emergency Relief on the donation page." },
-    { q: "Do you accept international donations?", a: "Yes. PayPal supports secure international checkout in many countries and currencies." },
-    { q: "Is this a Christian organization?", a: "Yes. Our work is inspired by Christian values of love, mercy, service, prayer, and compassion. We welcome supporters and beneficiaries from all backgrounds." },
-  ],
-  about: {
-    historyTitle: "Our History",
-    historyText: "Founded by community leaders and faith-inspired volunteers, HopeBridge was created to serve vulnerable families through practical help, transparent donations, and long-term development programs. Today, we work with local partners across education, healthcare, child welfare, community development, and emergency relief.",
-    vision: "A world where every child and family has access to dignity, opportunity, safety, and hope.",
-    mission: "To mobilize compassionate supporters worldwide and deliver high-impact programs through trusted local partnerships.",
-    values: [
-      { title: "Compassion", desc: "We serve people with empathy, respect, and care." },
-      { title: "Integrity", desc: "We report honestly and steward donations responsibly." },
-      { title: "Community", desc: "We build with local leaders, not around them." },
-      { title: "Service", desc: "We welcome supporters from every background to do good together." }
+  "vision": {
+    "title": "What We Do",
+    "intro": "Our Mission is to share the Gospel of Jesus Christ to all people: by working with individual members, ministries, congregations and unreached places to strengthen morally and also strengthen the Lord's work in spiritual way where the Gospel is not known.",
+    "paragraphs": [
+      "As Christians, we have a deep conviction to share the transformative message of Jesus Christ with people all around the world — disregarding barriers of background, culture or geography. Every individual is created in the image of God and deserves to hear the life-changing Gospel.",
+      "The Bible reassures us in 1 John 4:19 that our love stems from the fact that God loved us first. Our goal is that the Word of God reaches unreached places, to save the lost, bring souls into God's kingdom, and prepare the bride for the second coming of Christ.",
+      "Acts 17:30-31 underscores the Final Command — God commands all people to repent because He will judge the world with justice through Jesus, raised from the dead. And Jesus commissions us in Matthew 28:19-20: “Go and make disciples of all nations, baptizing them in the name of the Father and of the Son and of the Holy Spirit...”",
+      "We humbly acknowledge it is God alone who saves, not our efforts. We trust Him to draw people to Himself through our service and witness.",
+      "Jesus reminds us in Mark 14:7 — “The poor you will always have with you.” Our attitude toward the poor, orphans, widows, the untouchable and elderly reflects our love for God. Matthew 25:40 teaches: whatever we do for the least, we do for Jesus Himself.",
+      "Because we have experienced Christ's love firsthand, we serve marginalized communities so they grasp how immense God's love is. Salvation is by grace alone — and we trust God to draw people through the services we provide."
+    ],
+    "invitationTitle": "An Invitation",
+    "invitationText": "Will you join us as we seek to “share not only the gospel of God but also our own selves” (1 Thessalonians 2:8)? We need daily prayer support as well as financial support to make this mission a reality. Thank you for visiting — we wish you deep joy in the love of Christ!",
+    "verses": [
+      "1 John 4:19",
+      "Acts 17:30-31",
+      "Matthew 28:19-20",
+      "Mark 14:7",
+      "Matthew 25:40",
+      "1 Thessalonians 2:8"
     ]
   },
-  contact: {
-    mapQuery: "New York City"
+  "about": {
+    "historyTitle": "Welcome to the South India Church Mission",
+    "historyText": "Welcome to Hope to Millions Ministry, a beacon of hope initiated by the visionary leadership of Talluri Joseph in the 1980s. A High School headmaster with a heart for the marginalized, he recognized the need for compassion and spiritual guidance in nearby villages, inspired by Matthew 25:35-36. Tragedy struck on September 27th, 1987 with his passing — beginning years of hardship, setbacks and financial struggle. His son Talluri Suresh Paul carried the mantle with Isaiah 41:10 — 'Do not fear, for I am with you.' In 2012, Talluri Roni Joseph joined, expanding outreach to tribal, remote and forested lands where Christ was not known, through special programs, Bible studies and practical support. Being Christian in India (2.3% of population) is challenging — yet Hope to Millions shines light, offering hope, healing and the gospel, per Matthew 28:19-20.",
+    "vision": "To see every unreached village in South India hear the Gospel, own a Bible, drink clean water, and gather in a thriving local church — morally strengthened and spiritually alive.",
+    "mission": "To share the Gospel of Jesus Christ with all mankind, to strengthen morally and also strengthen the Lord's work in spiritual way — preaching where Christ is not known, serving orphans, widows, poor and elderly in love.",
+    "leaders": [
+      {
+        "name": "Talluri Joseph (Founder, 1980s–1987)",
+        "role": "Visionary Founder",
+        "bio": "High School headmaster who began village compassion and gospel outreach. Inspired by Matthew 25:35-36."
+      },
+      {
+        "name": "Talluri Suresh Paul",
+        "role": "Senior Pastor & Director",
+        "bio": "Carried the ministry through hardship after 1987 with unwavering faith (Isaiah 41:10). Leads churches, bore wells and relief."
+      },
+      {
+        "name": "Talluri Roni Joseph (Rooney Talluri)",
+        "role": "Mission Director",
+        "bio": "Joined 2012. Expands to tribal/remote/forest regions, conferences, youth and digital outreach."
+      }
+    ],
+    "values": [
+      {
+        "title": "Love God",
+        "desc": "First commandment — worship, prayer and obedience shape every project."
+      },
+      {
+        "title": "Connect Poor",
+        "desc": "We go to remote, tribal and poor hamlets others overlook."
+      },
+      {
+        "title": "Feed Hungry",
+        "desc": "Food, blankets, wells and practical help in Jesus' name."
+      },
+      {
+        "title": "Spread the Word",
+        "desc": "Bibles, church planting and pastor training where Christ is not known."
+      }
+    ]
   },
-  seo: {
-    siteTitle: "HopeBridge International — Christian Giving & Service",
-    description: "Faith-inspired nonprofit serving children and families worldwide."
+  "testimonials": [
+    {
+      "name": "Village Pastor, Prakasam",
+      "role": "Partner Pastor",
+      "quote": "The bore well you gave our church serves 300 families daily. Children drink safe water and hear God's Word every Sunday."
+    },
+    {
+      "name": "Widow Sister, Tribal Hamlet",
+      "role": "Sewing Machine Recipient",
+      "quote": "After my husband passed I had nothing. The sewing machine lets me feed my children with dignity. Thank you and God bless you."
+    },
+    {
+      "name": "New Believer",
+      "role": "Telugu Bible Recipient",
+      "quote": "I was baptized last year and wept when I received my own Telugu Bible. Now I read daily and share with neighbours."
+    }
+  ],
+  "gallery": [
+    {
+      "category": "bore-wells",
+      "src": "https://images.unsplash.com/photo-1541919329513-35f7af297129?auto=format&fit=crop&w=1000&q=80",
+      "alt": "Clean water bore well serving village church"
+    },
+    {
+      "category": "blankets",
+      "src": "https://images.unsplash.com/photo-1593113598332-cd288d649433?auto=format&fit=crop&w=1000&q=80",
+      "alt": "Blanket and relief distribution"
+    },
+    {
+      "category": "children",
+      "src": "https://images.unsplash.com/photo-1488521787991-ed7bbaae773c?auto=format&fit=crop&w=1000&q=80",
+      "alt": "Children receiving care and food"
+    },
+    {
+      "category": "bibles",
+      "src": "https://images.unsplash.com/photo-1504052434569-70ad5836ab65?auto=format&fit=crop&w=1000&q=80",
+      "alt": "Telugu Bibles for new believers"
+    },
+    {
+      "category": "sewing",
+      "src": "https://images.unsplash.com/photo-1558769132-cb1aea458c5e?auto=format&fit=crop&w=1000&q=80",
+      "alt": "Sewing machine empowering widows"
+    },
+    {
+      "category": "church-work",
+      "src": "https://images.unsplash.com/photo-1438032005730-c779502df39b?auto=format&fit=crop&w=1000&q=80",
+      "alt": "Village church gathering"
+    },
+    {
+      "category": "conference",
+      "src": "https://images.unsplash.com/photo-1475721027785-f74eccf877e2?auto=format&fit=crop&w=1000&q=80",
+      "alt": "Pastors Bible Conference"
+    },
+    {
+      "category": "children",
+      "src": "https://images.unsplash.com/photo-1497633762265-9d179a990aa6?auto=format&fit=crop&w=1000&q=80",
+      "alt": "Sunday School children learning"
+    }
+  ],
+  "news": [
+    {
+      "title": "Winter Blanket Outreach — elderly, widows & tribal hamlets served",
+      "date": "2025-12-18",
+      "type": "Outreach",
+      "excerpt": "Our team distributed blankets, mosquito nets and sweaters across remote villages, sharing the Word alongside practical help."
+    },
+    {
+      "title": "New bore well dedicated for village church",
+      "date": "2025-11-02",
+      "type": "Water",
+      "excerpt": "Clean safe water now flows for hundreds — free bore well gifted to a needy church in Prakasam District."
+    },
+    {
+      "title": "Pastors Bible Conference unites servants of God",
+      "date": "2025-08-24",
+      "type": "Event",
+      "excerpt": "Pastors sharpened skills, deepened the Word and united to better serve communities and spread salvation."
+    }
+  ],
+  "faqs": [
+    {
+      "q": "How can I donate from outside India?",
+      "a": "Use our secure PayPal Donate page (one-time, monthly or yearly). Or call +91-9182580729 / email southindiamission@gmail.com for bank/wire guidance. Every gift brings us closer to preaching where Christ is not known (Matthew 24:14)."
+    },
+    {
+      "q": "Where does my donation go?",
+      "a": "Choose: Bore Wells, Blankets, Children, Bibles, Sewing Machines, Church Work, Bible Conference or General Fund. 100% of designated gifts go to that program."
+    },
+    {
+      "q": "Can I mail a gift or send clothes/blankets?",
+      "a": "Yes. Mail to: Dwell for Christ, Pathamaguluru Village, Santhamaguluru Mandal, Prakasam District, Andhra Pradesh, Pin 523302, South India. We welcome new or used clothes, blankets and mosquito nets."
+    },
+    {
+      "q": "What do you believe?",
+      "a": "We are a Christian ministry rooted in Scripture — see What We Believe (faith, integrity, service, love, excellence, humility, gratitude, unity, perseverance, hope). We serve all backgrounds with love."
+    },
+    {
+      "q": "How can my church partner or visit?",
+      "a": "Email dwellforchrist@gmail.com to plan prayer, giving or a visit. We need daily prayer and financial partners (1 Thessalonians 2:8)."
+    }
+  ],
+  "contact": {
+    "mapQuery": "Pathamaguluru, Prakasam District, Andhra Pradesh 523302"
+  },
+  "donateInfo": {
+    "title": "Welcome to our donation page!",
+    "text": "We are a ministry committed to spreading the gospel and helping those in need — to fulfil God's desire that the gospel 'shall be preached in all the world for a witness unto all nations' (Matthew 24:14). We evangelize the unreached, plant churches, drill bore wells, care for orphans and elderly, distribute Telugu Bibles, help persecuted Christians and assist the poor. Every gift brings us one step closer. No donation is too small — every dollar counts.",
+    "phoneNote": "To give, donate online via PayPal, call +91-9885674515 / +91-9182580729, or email dwellforchrist@gmail.com. To mail: Dwell for Christ, Santhamaguluru, Prakasam District, Andhra Pradesh 523302."
+  },
+  "seo": {
+    "siteTitle": "Dwell For Christ — Hope to Millions | South India Mission",
+    "description": "Preaching the gospel where Christ is not known. Bore wells, Bibles, blankets, children care, sewing machines, church planting and pastors conferences in Andhra Pradesh, India."
   }
 };
 
@@ -104,7 +435,10 @@ router.get('/', async (req, res, next) => {
     if (!doc) {
       doc = await SiteContent.create({ key: 'main', data: DEFAULT_DATA });
     }
-    res.json({ data: doc.data, updatedAt: doc.updatedAt });
+    // Merge stored content over defaults so newly added fields
+    // (beliefs, vision, pillars, donateInfo, etc.) appear for older databases.
+    const data = deepMerge(DEFAULT_DATA, doc.data || {});
+    res.json({ data, updatedAt: doc.updatedAt });
   } catch (err) { next(err); }
 });
 
@@ -123,22 +457,22 @@ router.put('/', requireAuth, async (req, res, next) => {
   } catch (err) { next(err); }
 });
 
-// Helper: deep merge one level for objects (preserves nested fields like org.socials)
-function deepMerge(target, patch){
-  const out = { ...target };
-  for(const k of Object.keys(patch)){
-    const pVal = patch[k];
-    const tVal = target[k];
-    if(pVal && typeof pVal === 'object' && !Array.isArray(pVal) && tVal && typeof tVal === 'object' && !Array.isArray(tVal)){
-      out[k] = { ...tVal, ...pVal };
-      // handle 2-level nested (e.g., org.socials)
-      for(const nk of Object.keys(pVal)){
-        if(pVal[nk] && typeof pVal[nk]==='object' && !Array.isArray(pVal[nk]) && tVal[nk] && typeof tVal[nk]==='object'){
-          out[k][nk] = { ...tVal[nk], ...pVal[nk] };
-        }
-      }
-    } else {
-      out[k]=pVal;
+// Recursive merge used to fill in fields missing from older stored content.
+function isPlainObject(value) {
+  return !!value && typeof value === 'object' && !Array.isArray(value);
+}
+
+function deepMerge(base, override) {
+  if (!isPlainObject(base)) return override;
+  const out = { ...base };
+  if (!isPlainObject(override)) return out;
+  for (const key of Object.keys(override)) {
+    const baseVal = base[key];
+    const overrideVal = override[key];
+    if (isPlainObject(baseVal) && isPlainObject(overrideVal)) {
+      out[key] = deepMerge(baseVal, overrideVal);
+    } else if (overrideVal !== undefined) {
+      out[key] = overrideVal;
     }
   }
   return out;

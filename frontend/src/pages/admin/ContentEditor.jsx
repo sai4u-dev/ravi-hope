@@ -1,17 +1,27 @@
 import { useEffect, useState } from 'react';
 import { apiGet, apiPut, apiUpload, API_URL } from '../../api.js';
+import { defaultData } from '../../context/ContentContext.jsx';
 
-const TABS=['Org','Hero','Impact','Programs','Projects','Gallery','Testimonials','News','About','FAQs'];
+const TABS=['Org','Hero','Impact','Programs','Projects','Beliefs','Vision','Gallery','Testimonials','News','About','FAQs','More'];
 
 export default function ContentEditor(){
   const [data,setData]=useState(null);
   const [tab,setTab]=useState('Org');
   const [msg,setMsg]=useState('');
+  const [loading,setLoading]=useState(true);
   const [saving,setSaving]=useState(false);
+  const [jsonText,setJsonText]=useState('');
+  const [jsonErr,setJsonErr]=useState('');
 
-  useEffect(()=>{
-    apiGet('/api/content').then(r=>setData(r.data)).catch(e=>setMsg(e.message));
-  },[]);
+  const load=()=>{
+    setLoading(true); setMsg('');
+    apiGet('/api/content')
+      .then(r=>setData(r.data))
+      .catch(e=>setMsg('❌ '+e.message))
+      .finally(()=>setLoading(false));
+  };
+
+  useEffect(()=>{ load(); },[]);
 
   const save=async()=>{
     setSaving(true); setMsg('');
@@ -28,26 +38,30 @@ export default function ContentEditor(){
     if(!file) return null;
     try{
       const r=await apiUpload(file);
-      // r.url is like /uploads/xxx — prefix with API_URL if needed
-      const full = r.url.startsWith('http') ? r.url : `${API_URL}${r.url}`;
-      return r.url; // keep relative for portability
+      return r.url; // relative URL — portability across API hosts
     }catch(e){ alert('Upload failed: '+e.message); return null; }
   };
 
-  if(!data) return <p>{msg || 'Loading site content…'}</p>;
+  if(!data) return <div className="admin-card">
+    <p className="small-note">{loading?'Loading site content…':msg || 'Content could not be loaded.'}</p>
+    {!loading && <button className="btn" onClick={load}>Retry</button>}
+  </div>;
 
   return <>
     <div className="admin-topbar">
       <div>
-        <h1 style={{margin:0}}>Content & Images</h1>
+        <h1>Content & Images</h1>
         <p className="small-note">Edit every word and picture. Click <strong>Publish</strong> to make changes live.</p>
       </div>
-      <div style={{display:'flex',gap:8}}>
-        <button className="btn" onClick={()=>apiGet('/api/content').then(r=>setData(r.data))}>Reload</button>
+      <div className="admin-topbar-actions">
+        <button className="btn" onClick={load} disabled={loading}>Reload</button>
+        <button className="btn" onClick={()=>{
+          if(confirm('Load the built-in default content into the editor? Nothing is saved until you click Publish.')) setData(JSON.parse(JSON.stringify(defaultData)));
+        }}>Load Defaults</button>
         <button className="btn btn-primary" disabled={saving} onClick={save}>{saving?'Publishing…':'Publish Changes'}</button>
       </div>
     </div>
-    {msg && <div style={{padding:10,background:msg.includes('✅')?'#e6f7ea':'#fff4d6',border:`1px solid ${msg.includes('✅')?'#c4e9cc':'#ecd9a6'}`,borderRadius:10,marginBottom:12}}>{msg}</div>}
+    {msg && <div className={`admin-msg ${msg.startsWith('✅')?'ok':'error'}`}>{msg}</div>}
 
     <div className="tabs-admin">
       {TABS.map(t=> <button key={t} className={tab===t?'active':''} onClick={()=>setTab(t)}>{t}</button>)}
@@ -59,16 +73,31 @@ export default function ContentEditor(){
       {tab==='Impact' && <ImpactTab data={data} setData={setData} />}
       {tab==='Programs' && <ProgramsTab data={data} setData={setData} uploadImage={uploadImage} />}
       {tab==='Projects' && <ProjectsTab data={data} setData={setData} uploadImage={uploadImage} />}
+      {tab==='Beliefs' && <BeliefsTab data={data} setData={setData} />}
+      {tab==='Vision' && <VisionTab data={data} setData={setData} />}
       {tab==='Gallery' && <GalleryTab data={data} setData={setData} uploadImage={uploadImage} />}
       {tab==='Testimonials' && <TestimonialsTab data={data} setData={setData} />}
       {tab==='News' && <NewsTab data={data} setData={setData} />}
       {tab==='About' && <AboutTab data={data} setData={setData} />}
       {tab==='FAQs' && <FaqsTab data={data} setData={setData} />}
+      {tab==='More' && <MoreTab data={data} setData={setData} />}
     </div>
 
-    <details style={{marginTop:14}} className="admin-card">
-      <summary style={{cursor:'pointer',fontWeight:700}}>Advanced • Raw JSON</summary>
-      <textarea value={JSON.stringify(data,null,2)} onChange={e=>{try{setData(JSON.parse(e.target.value))}catch{}}} rows={18} style={{width:'100%',marginTop:10,fontFamily:'monospace',fontSize:'.82rem'}} />
+    <details className="admin-card admin-json" onToggle={e=>{ if(e.currentTarget.open){ setJsonText(JSON.stringify(data,null,2)); setJsonErr(''); } }}>
+      <summary>Advanced • Raw JSON</summary>
+      <textarea value={jsonText} onChange={e=>setJsonText(e.target.value)} rows={16} spellCheck={false} />
+      {jsonErr && <p className="admin-msg error">Invalid JSON: {jsonErr}</p>}
+      <div className="admin-json-actions">
+        <button className="btn btn-soft" onClick={()=>{ setJsonText(JSON.stringify(data,null,2)); setJsonErr(''); }}>Reset</button>
+        <button className="btn" onClick={()=>{
+          try{
+            const parsed=JSON.parse(jsonText);
+            if(!parsed || typeof parsed!=='object' || Array.isArray(parsed)) throw new Error('Content must be a JSON object');
+            setData(parsed); setJsonErr('');
+          }
+          catch(err){ setJsonErr(err.message); }
+        }}>Apply JSON</button>
+      </div>
       <p className="small-note">Edits here are risky — validate JSON before saving.</p>
     </details>
   </>;
@@ -105,11 +134,16 @@ function OrgTab({data,setData}){
   return <div className="admin-form">
     <div className="field-row">
       <Field label="Organization Name"><input className="input" value={org.name||''} onChange={e=>upd('name',e.target.value)} /></Field>
-      <Field label="Tagline"><input className="input" value={org.tagline||''} onChange={e=>upd('tagline',e.target.value)} /></Field>
+      <Field label="Full Name"><input className="input" value={org.fullName||''} onChange={e=>upd('fullName',e.target.value)} /></Field>
+    </div>
+    <Field label="Tagline (Romans 15:20)"><input className="input" value={org.tagline||''} onChange={e=>upd('tagline',e.target.value)} /></Field>
+    <div className="field-row">
+      <Field label="Email 1"><input className="input" value={org.email||''} onChange={e=>upd('email',e.target.value)} /></Field>
+      <Field label="Email 2"><input className="input" value={org.email2||''} onChange={e=>upd('email2',e.target.value)} /></Field>
     </div>
     <div className="field-row">
-      <Field label="Email"><input className="input" value={org.email||''} onChange={e=>upd('email',e.target.value)} /></Field>
-      <Field label="Phone"><input className="input" value={org.phone||''} onChange={e=>upd('phone',e.target.value)} /></Field>
+      <Field label="Phone 1"><input className="input" value={org.phone||''} onChange={e=>upd('phone',e.target.value)} /></Field>
+      <Field label="Phone 2"><input className="input" value={org.phone2||''} onChange={e=>upd('phone2',e.target.value)} /></Field>
     </div>
     <div className="field-row">
       <Field label="WhatsApp (numbers only)"><input className="input" value={org.whatsapp||''} onChange={e=>upd('whatsapp',e.target.value)} /></Field>
@@ -143,9 +177,9 @@ function HeroTab({data,setData,uploadImage}){
       <div style={{display:'grid',gap:10}}>
         {(h.images||[]).map((img,i)=> <div key={i} style={{display:'flex',gap:8,alignItems:'center'}}>
           <img src={img.startsWith('http')?img:`${API_URL}${img}`} alt="" style={{width:60,height:40,objectFit:'cover',borderRadius:8,border:'1px solid var(--border)'}}/>
-          <input className="input" value={img} onChange={e=>{const arr=[...h.images]; arr[i]=e.target.value; upd('images',arr);}} style={{flex:1}}/>
-          <label className="btn">Replace<input type="file" hidden accept="image/*" onChange={async e=>{const f=e.target.files?.[0]; if(!f) return; const url=await uploadImage(f); if(url){const arr=[...h.images]; arr[i]=url; upd('images',arr);}}} /></label>
-          <button className="btn" onClick={()=>{const arr=[...h.images]; arr.splice(i,1); upd('images',arr);}}>Remove</button>
+          <input className="input" value={img} onChange={e=>{const arr=[...(h.images||[])]; arr[i]=e.target.value; upd('images',arr);}} style={{flex:1}}/>
+          <label className="btn">Replace<input type="file" hidden accept="image/*" onChange={async e=>{const f=e.target.files?.[0]; if(!f) return; const url=await uploadImage(f); if(url){const arr=[...(h.images||[])]; arr[i]=url; upd('images',arr);}}} /></label>
+          <button className="btn" onClick={()=>{const arr=[...(h.images||[])]; arr.splice(i,1); upd('images',arr);}}>Remove</button>
         </div>)}
       </div>
       <button className="btn btn-soft" style={{marginTop:10}} onClick={()=>upd('images',[...(h.images||[]),'https://images.unsplash.com/photo-1469571486292-0ba58a3f068b?auto=format&fit=crop&w=500&q=70'])}>+ Add Image</button>
@@ -198,7 +232,7 @@ function ProjectsTab({data,setData,uploadImage}){
         <Field label="Status"><select value={p.status} onChange={e=>upd(i,'status',e.target.value)} className="input"><option>Current</option><option>Completed</option><option>Upcoming</option></select></Field>
       </div>
       <div className="field-row">
-        <Field label="Progress %"><input type="range" min={0} max={100} value={p.progress} onChange={e=>upd(i,'progress',Number(e.target.value))} /><span className="small-note">{p.progress}%</span></Field>
+        <Field label="Progress %"><input type="range" min={0} max={100} value={Number(p.progress)||0} onChange={e=>upd(i,'progress',Number(e.target.value))} /><span className="small-note">{Number(p.progress)||0}%</span></Field>
         <ImageField value={p.image} onChange={v=>upd(i,'image',v)} uploadImage={uploadImage} label="Project Image" />
       </div>
       <Field label="Description"><textarea rows={2} value={p.description} onChange={e=>upd(i,'description',e.target.value)} /></Field>
@@ -215,7 +249,7 @@ function GalleryTab({data,setData,uploadImage}){
     <div style={{display:'grid',gridTemplateColumns:'repeat(auto-fill,minmax(240px,1fr))',gap:12}}>
       {items.map((g,i)=> <div key={i} className="admin-card" style={{padding:10}}>
         <img src={g.src?.startsWith('http')?g.src:`${API_URL}${g.src}`} alt={g.alt} style={{width:'100%',height:110,objectFit:'cover',borderRadius:10,border:'1px solid var(--border)'}}/>
-        <select className="input" value={g.category} onChange={e=>upd(i,'category',e.target.value)} style={{marginTop:8}}>{['education','healthcare','children','community','relief'].map(c=> <option key={c} value={c}>{c}</option>)}<option value="general">general</option></select>
+        <select className="input" value={g.category} onChange={e=>upd(i,'category',e.target.value)} style={{marginTop:8}}>{['bore-wells','blankets','children','bibles','sewing','church-work','conference','general'].map(c=> <option key={c} value={c}>{c}</option>)}</select>
         <input className="input" value={g.alt||''} onChange={e=>upd(i,'alt',e.target.value)} placeholder="Alt text" style={{marginTop:8}}/>
         <input className="input" value={g.src||''} onChange={e=>upd(i,'src',e.target.value)} placeholder="Image URL" style={{marginTop:8}}/>
         <label className="btn" style={{width:'100%',marginTop:8,textAlign:'center'}}>Upload Replace<input type="file" hidden accept="image/*" onChange={async e=>{const f=e.target.files?.[0]; if(!f) return; const url=await uploadImage(f); if(url) upd(i,'src',url);}}/></label>
@@ -249,7 +283,7 @@ function NewsTab({data,setData}){
     {items.map((n,i)=> <div key={i} className="admin-card">
       <Field label="Title"><input className="input" value={n.title} onChange={e=>upd(i,'title',e.target.value)} /></Field>
       <div className="field-row">
-        <Field label="Date"><input className="input" type="date" value={n.date} onChange={e=>upd(i,'date',e.target.value)} /></Field>
+        <Field label="Date"><input className="input" type="date" value={(n.date||'').slice(0,10)} onChange={e=>upd(i,'date',e.target.value)} /></Field>
         <Field label="Type"><input className="input" value={n.type} onChange={e=>upd(i,'type',e.target.value)} /></Field>
       </div>
       <Field label="Excerpt"><textarea rows={2} value={n.excerpt} onChange={e=>upd(i,'excerpt',e.target.value)} /></Field>
@@ -292,5 +326,58 @@ function FaqsTab({data,setData}){
       <button className="btn" onClick={()=>{const arr=[...faqs]; arr.splice(i,1); setData({...data,faqs:arr});}}>Remove</button>
     </div>)}
     <button className="btn btn-soft" onClick={()=> setData({...data,faqs:[...faqs,{q:'New question?',a:'Answer here.'}]})}>+ Add FAQ</button>
+  </div>;
+}
+
+function BeliefsTab({data,setData}){
+  const items=data.beliefs||[];
+  const upd=(i,k,v)=>{ const arr=[...items]; arr[i]={...arr[i],[k]:v}; setData({...data,beliefs:arr}); };
+  return <div className="admin-form">
+    {items.map((b,i)=> <div key={i} className="admin-card">
+      <div className="field-row">
+        <Field label="Title"><input className="input" value={b.title||''} onChange={e=>upd(i,'title',e.target.value)} /></Field>
+        <Field label="Verse"><input className="input" value={b.verse||''} onChange={e=>upd(i,'verse',e.target.value)} /></Field>
+      </div>
+      <Field label="Description"><textarea rows={2} value={b.desc||''} onChange={e=>upd(i,'desc',e.target.value)} /></Field>
+      <button className="btn" onClick={()=>{const arr=[...items]; arr.splice(i,1); setData({...data,beliefs:arr});}}>Remove</button>
+    </div>)}
+    <button className="btn btn-soft" onClick={()=> setData({...data,beliefs:[...items,{title:'New Belief',verse:'Verse',desc:'Description'}]})}>+ Add Belief</button>
+  </div>;
+}
+
+function VisionTab({data,setData}){
+  const v=data.vision||{};
+  const upd=(k,val)=> setData({...data,vision:{...v,[k]:val}});
+  return <div className="admin-form">
+    <Field label="Title"><input className="input" value={v.title||''} onChange={e=>upd('title',e.target.value)} /></Field>
+    <Field label="Intro"><textarea rows={3} value={v.intro||''} onChange={e=>upd('intro',e.target.value)} /></Field>
+    <Field label="Paragraphs (one per line)"><textarea rows={8} value={(v.paragraphs||[]).join('\n\n')} onChange={e=>upd('paragraphs',e.target.value.split('\n\n'))} /></Field>
+    <div className="field-row">
+      <Field label="Invitation Title"><input className="input" value={v.invitationTitle||''} onChange={e=>upd('invitationTitle',e.target.value)} /></Field>
+      <Field label="Verses (comma separated)"><input className="input" value={(v.verses||[]).join(', ')} onChange={e=>upd('verses',e.target.value.split(',').map(s=>s.trim()))} /></Field>
+    </div>
+    <Field label="Invitation Text"><textarea rows={3} value={v.invitationText||''} onChange={e=>upd('invitationText',e.target.value)} /></Field>
+  </div>;
+}
+
+function MoreTab({data,setData}){
+  const pillars=data.pillars||[];
+  const sts=data.serviceTimes||[];
+  const di=data.donateInfo||{};
+  return <div className="admin-form">
+    <Field label="Pillars (comma separated — Love God, Connect Poor...)"><input className="input" value={pillars.join(', ')} onChange={e=>setData({...data,pillars:e.target.value.split(',').map(s=>s.trim())})} /></Field>
+    <div>
+      <p style={{fontWeight:700}}>Service Times</p>
+      {sts.map((s,i)=> <div key={i} className="admin-card">
+        <Field label="Day"><input className="input" value={s.day||''} onChange={e=>{const arr=[...sts]; arr[i]={...arr[i],day:e.target.value}; setData({...data,serviceTimes:arr});}} /></Field>
+        <Field label="Times (one per line)"><textarea rows={2} value={(s.items||[]).join('\n')} onChange={e=>{const arr=[...sts]; arr[i]={...arr[i],items:e.target.value.split('\n')}; setData({...data,serviceTimes:arr});}} /></Field>
+        <button className="btn" onClick={()=>{const arr=[...sts]; arr.splice(i,1); setData({...data,serviceTimes:arr});}}>Remove</button>
+      </div>)}
+      <button className="btn btn-soft" onClick={()=>setData({...data,serviceTimes:[...sts,{day:'Sunday',items:['9:30 AM Service']}]})}>+ Add Service</button>
+    </div>
+    <Field label="Donate Title"><input className="input" value={di.title||''} onChange={e=>setData({...data,donateInfo:{...di,title:e.target.value}})} /></Field>
+    <Field label="Donate Text"><textarea rows={4} value={di.text||''} onChange={e=>setData({...data,donateInfo:{...di,text:e.target.value}})} /></Field>
+    <Field label="Donate Phone Note"><textarea rows={2} value={di.phoneNote||''} onChange={e=>setData({...data,donateInfo:{...di,phoneNote:e.target.value}})} /></Field>
+    <Field label="Map Query"><input className="input" value={data.contact?.mapQuery||''} onChange={e=>setData({...data,contact:{...(data.contact||{}),mapQuery:e.target.value}})} /></Field>
   </div>;
 }

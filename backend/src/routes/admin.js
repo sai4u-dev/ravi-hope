@@ -44,7 +44,7 @@ router.get('/donations', async (req, res, next) => {
       Donation.find().sort({ createdAt: -1 }).skip((page - 1) * limit).limit(limit),
       Donation.countDocuments(),
     ]);
-    res.json({ items, total, page, pages: Math.ceil(total / limit) });
+    res.json({ items, total, page, pages: Math.max(1, Math.ceil(total / limit)) });
   } catch (err) { next(err); }
 });
 
@@ -67,7 +67,7 @@ router.get('/forms', async (req, res, next) => {
       FormSubmission.find(filter).sort({ createdAt: -1 }).skip((page - 1) * limit).limit(limit),
       FormSubmission.countDocuments(filter),
     ]);
-    res.json({ items, total, page, pages: Math.ceil(total / limit) });
+    res.json({ items, total, page, pages: Math.max(1, Math.ceil(total / limit)) });
   } catch (err) { next(err); }
 });
 
@@ -87,7 +87,7 @@ router.get('/visits', async (req, res, next) => {
       Visit.find().sort({ createdAt: -1 }).skip((page - 1) * limit).limit(limit),
       Visit.countDocuments(),
     ]);
-    res.json({ items, total, page, pages: Math.ceil(total / limit) });
+    res.json({ items, total, page, pages: Math.max(1, Math.ceil(total / limit)) });
   } catch (err) { next(err); }
 });
 

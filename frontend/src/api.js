@@ -5,6 +5,12 @@ function authHeader() {
   return t ? { Authorization: `Bearer ${t}` } : {};
 }
 
+function toError(data, res) {
+  const err = new Error(data.message || "Request failed");
+  err.status = res.status;
+  return err;
+}
+
 export async function apiPost(path, payload) {
   const res = await fetch(`${API_URL}${path}`, {
     method: "POST",
@@ -12,14 +18,14 @@ export async function apiPost(path, payload) {
     body: JSON.stringify(payload),
   });
   const data = await res.json().catch(() => ({}));
-  if (!res.ok) throw new Error(data.message || "Request failed");
+  if (!res.ok) throw toError(data, res);
   return data;
 }
 
 export async function apiGet(path) {
   const res = await fetch(`${API_URL}${path}`, { headers: { ...authHeader() } });
   const data = await res.json().catch(() => ({}));
-  if (!res.ok) throw new Error(data.message || "Request failed");
+  if (!res.ok) throw toError(data, res);
   return data;
 }
 
@@ -30,7 +36,7 @@ export async function apiPut(path, payload) {
     body: JSON.stringify(payload),
   });
   const data = await res.json().catch(() => ({}));
-  if (!res.ok) throw new Error(data.message || "Request failed");
+  if (!res.ok) throw toError(data, res);
   return data;
 }
 
@@ -41,14 +47,14 @@ export async function apiPatch(path, payload) {
     body: JSON.stringify(payload),
   });
   const data = await res.json().catch(() => ({}));
-  if (!res.ok) throw new Error(data.message || "Request failed");
+  if (!res.ok) throw toError(data, res);
   return data;
 }
 
 export async function apiDelete(path) {
   const res = await fetch(`${API_URL}${path}`, { method: "DELETE", headers: { ...authHeader() } });
   const data = await res.json().catch(() => ({}));
-  if (!res.ok) throw new Error(data.message || "Request failed");
+  if (!res.ok) throw toError(data, res);
   return data;
 }
 
@@ -61,7 +67,7 @@ export async function apiUpload(file) {
     body: fd,
   });
   const data = await res.json().catch(() => ({}));
-  if (!res.ok) throw new Error(data.message || "Upload failed");
+  if (!res.ok) throw toError(data, res);
   return data; // { url }
 }
 

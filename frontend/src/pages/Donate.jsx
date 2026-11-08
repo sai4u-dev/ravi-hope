@@ -1,6 +1,8 @@
 import { useEffect, useMemo, useRef, useState } from 'react';
+import { useSearchParams } from 'react-router-dom';
 import { apiGet, apiPost, API_URL } from '../api.js';
 import { useContent } from '../context/ContentContext.jsx';
+import useReveal from '../hooks/useReveal.js';
 
 function usePayPal(clientId, vault=false){
   const [ready,setReady]=useState(!!window.paypal);
@@ -24,7 +26,18 @@ function usePayPal(clientId, vault=false){
 export default function Donate(){
   const { data } = useContent();
   const org=data.org||{};
-  const [form,setForm]=useState({ donorName:'', countryCode:'+1', donorPhone:'', donorEmail:'', amount:'25', frequency:'one-time', purpose:'General Fund' });
+  const donateInfo=data.donateInfo||{};
+  const [searchParams]=useSearchParams();
+  const initialPurpose = searchParams.get('purpose') || 'General Fund';
+  const [form,setForm]=useState({ donorName:'', countryCode:'+91', donorPhone:'', donorEmail:'', amount:'25', frequency:'one-time', purpose: initialPurpose });
+  const formRef=useRef(form);
+  formRef.current=form;
+  useReveal([form.frequency]);
+  // Sync purpose when arriving via /donate?purpose=X (SPA nav doesn't remount)
+  useEffect(()=>{
+    const p=searchParams.get('purpose');
+    if(p && p!==formRef.current.purpose) setForm(prev=>({...prev,purpose:p}));
+  },[searchParams]);
   const [activeAmount,setActiveAmount]=useState('25');
   const [message,setMessage]=useState('');
   const [msgType,setMsgType]=useState('info'); // info, success, error
@@ -65,14 +78,15 @@ export default function Donate(){
     const style={ layout:'vertical', color:'gold', shape:'rect', label:'donate', height:44 };
 
     if(isRecurring){
-      // Subscription flow
+      // Subscription flow (uses liveForm ref to avoid stale amount/purpose)
       try{
         paypal.Buttons({
           style,
-          createSubscription: async (data, actions)=>{
+          createSubscription: async ()=>{
             setMessage('Creating subscription…'); setMsgType('info');
             try{
-              const res=await apiPost('/api/paypal/create-subscription', form);
+              const liveForm=formRef.current;
+              const res=await apiPost('/api/paypal/create-subscription', liveForm);
               donationRef.current=res.donationId;
               return res.subscriptionId;
             }catch(e){
@@ -82,7 +96,8 @@ export default function Donate(){
             }
           },
           onApprove: async (data)=>{
-            setMessage(`Thank you, ${form.donorName}! Your ${form.frequency} gift of $${form.amount} is active — PayPal ID ${data.subscriptionID}.`); setMsgType('success');
+            const liveForm=formRef.current;
+            setMessage(`Thank you, ${liveForm.donorName}! Your ${liveForm.frequency} gift of $${liveForm.amount} is active — PayPal ID ${data.subscriptionID}.`); setMsgType('success');
             setTimeout(()=> window.location.href='/success', 1500);
           },
           onCancel: ()=>{ window.location.href='/cancel'; },
@@ -98,7 +113,8 @@ export default function Donate(){
         style,
         createOrder: async ()=>{
           setMessage('Creating secure PayPal order…'); setMsgType('info');
-          const data=await apiPost('/api/paypal/create-order', form);
+          const liveForm=formRef.current;
+          const data=await apiPost('/api/paypal/create-order', liveForm);
           donationRef.current=data.donationId;
           return data.orderId;
         },
@@ -106,7 +122,8 @@ export default function Donate(){
           setMessage('Capturing payment…'); setMsgType('info');
           try{
             const result=await apiPost('/api/paypal/capture-order', { orderId:data.orderID, donationId:donationRef.current });
-            setMessage(`Thank you, ${result.donorName || form.donorName}! Your $${form.amount} gift is complete. A PayPal receipt was emailed.`); setMsgType('success');
+            const liveForm=formRef.current;
+            setMessage(`Thank you, ${result.donorName || liveForm.donorName}! Your $${liveForm.amount} gift is complete. A PayPal receipt was emailed.`); setMsgType('success');
             setTimeout(()=> window.location.href='/success', 1400);
           }catch(e){ setMessage(e.message); setMsgType('error'); }
         },
@@ -143,25 +160,25 @@ export default function Donate(){
   return <>
     <section className="hero"><div className="container grid grid-2">
       <div>
-        <p className="eyebrow">Secure • Tax-receipted • PayPal protected</p>
-        <h1>Fund the mission once, monthly, or yearly.</h1>
-        <p className="lead">Your gift today delivers education, meals, medicine, and emergency relief — stewarded with prayer, photos, and audited reports.</p>
-        <div className="scripture-box" style={{marginTop:14}}>{org.donationScripture || '“It is more blessed to give than to receive.” — Acts 20:35'}</div>
+        <p className="eyebrow">Secure • PayPal protected • Matthew 24:14</p>
+        <h1>{donateInfo.title || 'Welcome to our donation page!'}</h1>
+        <p className="lead">{donateInfo.text || 'We spread the gospel by evangelizing the unreached, planting churches, drilling bore wells, caring for orphans and elderly, distributing Telugu Bibles, and helping persecuted Christians.'}</p>
+        <div className="scripture-box" style={{marginTop:14}}>{org.donationScripture || '“The gospel shall be preached in all the world...” — Matthew 24:14'}</div>
         <div className="trust-strip">
           <span>🔒 256-bit SSL</span>
           <span>PayPal Verified</span>
-          <span>Instant Receipt</span>
+          <span>Every dollar counts</span>
         </div>
       </div>
       <div className="card">
-        <h3 style={{margin:'0 0 8px'}}>Donation Impact</h3>
+        <h3 style={{margin:'0 0 8px'}}>Your Gift Preaches & Provides</h3>
         <div style={{display:'grid',gap:8,fontSize:'.9rem'}}>
-          <div style={{display:'flex',justifyContent:'space-between',padding:'10px 12px',background:'var(--surface-2)',borderRadius:10}}><strong>$10</strong><span>Learning supplies or Bible resources</span></div>
-          <div style={{display:'flex',justifyContent:'space-between',padding:'10px 12px',background:'var(--surface-2)',borderRadius:10}}><strong>$25</strong><span>Family food & hygiene kit</span></div>
-          <div style={{display:'flex',justifyContent:'space-between',padding:'10px 12px',background:'var(--surface-2)',borderRadius:10}}><strong>$50</strong><span>Healthcare outreach</span></div>
-          <div style={{display:'flex',justifyContent:'space-between',padding:'10px 12px',background:'#fff6dc',borderRadius:10,border:'1px solid var(--gold-border)'}}><strong>$100</strong><span>Child & family sponsorship</span></div>
+          <div style={{display:'flex',justifyContent:'space-between',padding:'10px 12px',background:'var(--surface-2)',borderRadius:10}}><strong>$10</strong><span>Telugu Bible for a new believer</span></div>
+          <div style={{display:'flex',justifyContent:'space-between',padding:'10px 12px',background:'var(--surface-2)',borderRadius:10}}><strong>$25</strong><span>Blanket + mosquito net kit</span></div>
+          <div style={{display:'flex',justifyContent:'space-between',padding:'10px 12px',background:'var(--surface-2)',borderRadius:10}}><strong>$50</strong><span>Share in a sewing machine</span></div>
+          <div style={{display:'flex',justifyContent:'space-between',padding:'10px 12px',background:'#fff6dc',borderRadius:10,border:'1px solid var(--gold-border)'}}><strong>$100</strong><span>Share in a bore well</span></div>
         </div>
-        <p className="small-note" style={{marginTop:10}}>✓ 100% of designated gifts to program. Operations funded separately by partners.</p>
+        <p className="small-note" style={{marginTop:10}}>✓ No donation too small. {donateInfo.phoneNote || 'Call +91-9182580729 or email dwellforchrist@gmail.com to give by phone/mail.'}</p>
       </div>
     </div></section>
 
@@ -196,11 +213,13 @@ export default function Donate(){
         <label htmlFor="donationPurpose" style={{fontWeight:700}}>Purpose</label>
         <select id="donationPurpose" className="input" value={form.purpose} onChange={e=>update('purpose',e.target.value)}>
           <option>General Fund</option>
-          <option>Education</option>
-          <option>Healthcare</option>
-          <option>Child Welfare</option>
-          <option>Community Development</option>
-          <option>Emergency Relief</option>
+          <option>Bore Wells — Clean Water</option>
+          <option>Blankets & Winter Relief</option>
+          <option>Children & Orphan Care</option>
+          <option>Telugu Bibles</option>
+          <option>Sewing Machines for Widows</option>
+          <option>Church Planting & Village Work</option>
+          <option>Pastors Bible Conference</option>
         </select>
 
         {/* PayPal Button Area */}

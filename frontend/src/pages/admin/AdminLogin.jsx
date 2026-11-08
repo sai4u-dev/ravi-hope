@@ -1,8 +1,11 @@
 import { useState } from 'react';
 import { apiPost, API_URL } from '../../api.js';
 import { useNavigate, Link } from 'react-router-dom';
+import { useContent } from '../../context/ContentContext.jsx';
 
 export default function AdminLogin(){
+  const { data } = useContent();
+  const org = data.org || {};
   const [form,setForm]=useState({email:'',password:''});
   const [msg,setMsg]=useState('');
   const [loading,setLoading]=useState(false);
@@ -31,7 +34,7 @@ export default function AdminLogin(){
   return <div className="login-wrap">
     <div className="login-card">
       <div style={{textAlign:'center',marginBottom:16}}>
-        <div className="logo" style={{justifyContent:'center',marginBottom:8}}><span className="logo-mark">✦</span><span>HopeBridge Admin</span></div>
+        <div className="logo" style={{justifyContent:'center',marginBottom:8}}><span className="logo-mark">✦</span><span>{org.logoText || org.name || 'Dwell For Christ'} Admin</span></div>
         <p className="small-note">Secure access — only authorized stewards may continue.</p>
       </div>
       <form className="form" onSubmit={submit}>
