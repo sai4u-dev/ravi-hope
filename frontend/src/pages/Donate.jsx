@@ -158,107 +158,91 @@ export default function Donate(){
   };
 
   return <>
-    <section className="hero"><div className="container grid grid-2">
-      <div>
-        <p className="eyebrow">Secure • PayPal protected • Matthew 24:14</p>
-        <h1>{donateInfo.title || 'Welcome to our donation page!'}</h1>
-        <p className="lead">{donateInfo.text || 'We spread the gospel by evangelizing the unreached, planting churches, drilling bore wells, caring for orphans and elderly, distributing Telugu Bibles, and helping persecuted Christians.'}</p>
-        <div className="scripture-box" style={{marginTop:14}}>{org.donationScripture || '“The gospel shall be preached in all the world...” — Matthew 24:14'}</div>
-        <div className="trust-strip">
-          <span>🔒 256-bit SSL</span>
-          <span>PayPal Verified</span>
-          <span>Every dollar counts</span>
+    <section className="section" style={{paddingTop:28,paddingBottom:18}}><div className="container">
+      <p className="eyebrow">Secure • PayPal Protected</p>
+      <div className="grid grid-2" style={{gap:16,alignItems:'start'}}>
+        <div>
+          <h1 style={{margin:'6px 0 8px',fontSize:'clamp(1.6rem,3vw,2.4rem)'}}>{donateInfo.title || 'Make a Donation'}</h1>
+          <p className="small-note" style={{margin:0}}>{donateInfo.text || 'Your gift supports clean water, Bibles, food, children, and church work across Andhra Pradesh.'}</p>
         </div>
-      </div>
-      <div className="card">
-        <h3 style={{margin:'0 0 8px'}}>Your Gift Preaches & Provides</h3>
-        <div style={{display:'grid',gap:8,fontSize:'.9rem'}}>
-          <div style={{display:'flex',justifyContent:'space-between',padding:'10px 12px',background:'var(--surface-2)',borderRadius:10}}><strong>$10</strong><span>Telugu Bible for a new believer</span></div>
-          <div style={{display:'flex',justifyContent:'space-between',padding:'10px 12px',background:'var(--surface-2)',borderRadius:10}}><strong>$25</strong><span>Blanket + mosquito net kit</span></div>
-          <div style={{display:'flex',justifyContent:'space-between',padding:'10px 12px',background:'var(--surface-2)',borderRadius:10}}><strong>$50</strong><span>Share in a sewing machine</span></div>
-          <div style={{display:'flex',justifyContent:'space-between',padding:'10px 12px',background:'#fff6dc',borderRadius:10,border:'1px solid var(--gold-border)'}}><strong>$100</strong><span>Share in a bore well</span></div>
+        <div className="card" style={{padding:12}}>
+          <div style={{display:'grid',gridTemplateColumns:'repeat(2,minmax(0,1fr))',gap:6,fontSize:'.82rem'}}>
+            <div style={{padding:'7px 8px',background:'var(--surface-2)',border:'1px solid var(--border)'}}><strong>$10</strong> Telugu Bible</div>
+            <div style={{padding:'7px 8px',background:'var(--surface-2)',border:'1px solid var(--border)'}}><strong>$25</strong> Blanket kit</div>
+            <div style={{padding:'7px 8px',background:'var(--surface-2)',border:'1px solid var(--border)'}}><strong>$50</strong> Sewing share</div>
+            <div style={{padding:'7px 8px',background:'#fff6dc',border:'1px solid var(--gold-border)'}}><strong>$100</strong> Bore well share</div>
+          </div>
         </div>
-        <p className="small-note" style={{marginTop:10}}>✓ No donation too small. {donateInfo.phoneNote || 'Call +91-9182580729 or email dwellforchrist@gmail.com to give by phone/mail.'}</p>
       </div>
     </div></section>
 
-    <section className="section"><div className="container grid grid-2">
-      <form className="card form" aria-label="Donation form" onSubmit={handleTestDonation}>
-        <h2 style={{marginBottom:4}}>Your Details</h2>
-        <p className="small-note">We’ll email your receipt and impact update. Phone is required for stewardship contact.</p>
+    <section className="section" style={{paddingTop:0}}><div className="container grid grid-2" style={{gap:14,alignItems:'start'}}>
+      <form className="card form" aria-label="Donation form" onSubmit={handleTestDonation} style={{gap:8,padding:14}}>
+        <h2 style={{margin:0,fontSize:'1.2rem'}}>Donate</h2>
 
-        <label htmlFor="donorName" style={{fontWeight:700}}>Full Name *</label>
-        <input id="donorName" className="input" type="text" placeholder="e.g., Sarah Johnson" required value={form.donorName} onChange={e=>update('donorName',e.target.value)} />
-
-        <div className="grid grid-2">
-          <div><label htmlFor="countryCode" style={{fontWeight:700}}>Country Code</label><input id="countryCode" className="input" type="text" required value={form.countryCode} onChange={e=>update('countryCode',e.target.value)} placeholder="+1"/></div>
-          <div><label htmlFor="donorPhone" style={{fontWeight:700}}>Phone *</label><input id="donorPhone" className="input" type="tel" placeholder="555-0123" required value={form.donorPhone} onChange={e=>update('donorPhone',e.target.value)} /></div>
+        <div className="grid grid-2" style={{gap:8}}>
+          <div><label htmlFor="donorName" style={{fontWeight:700,fontSize:'.82rem'}}>Full Name *</label><input id="donorName" className="input" type="text" placeholder="Your name" required value={form.donorName} onChange={e=>update('donorName',e.target.value)} /></div>
+          <div><label htmlFor="donorEmail" style={{fontWeight:700,fontSize:'.82rem'}}>Email *</label><input id="donorEmail" className="input" type="email" placeholder="you@example.com" required value={form.donorEmail} onChange={e=>update('donorEmail',e.target.value)} /></div>
         </div>
 
-        <label htmlFor="donorEmail" style={{fontWeight:700}}>Email *</label>
-        <input id="donorEmail" className="input" type="email" placeholder="you@example.com" required value={form.donorEmail} onChange={e=>update('donorEmail',e.target.value)} />
-
-        <label style={{fontWeight:700}}>Amount (USD) *</label>
-        <div className="donation-amounts">
-          {['10','25','50','100','custom'].map(v=> <button key={v} type="button" className={`amount-btn ${activeAmount===v?'active':''}`} onClick={()=>amountClick(v)}>{v==='custom'?'Custom':`$${v}`}</button>)}
-        </div>
-        <input id="donationAmount" className="input" type="number" min="1" step="1" value={form.amount} aria-label="Donation amount in USD" placeholder="Enter amount" onChange={e=>update('amount',e.target.value)} />
-
-        <label style={{fontWeight:700}}>Frequency</label>
-        <div className="frequency-options">
-          {['one-time','monthly','yearly'].map(v=> <label key={v} className="choice-pill"><input type="radio" name="frequency" value={v} checked={form.frequency===v} onChange={e=>update('frequency',e.target.value)} /> {v==='one-time'?'One time': v[0].toUpperCase()+v.slice(1)}</label>)}
-        </div>
-        {isRecurring && <p className="small-note" style={{background:'#fff6dc',padding:8,borderRadius:8,border:'1px solid var(--gold-border)'}}>Recurring gifts use PayPal Subscriptions — you can manage or cancel anytime in PayPal. Featured: secure vault.</p>}
-
-        <label htmlFor="donationPurpose" style={{fontWeight:700}}>Purpose</label>
-        <select id="donationPurpose" className="input" value={form.purpose} onChange={e=>update('purpose',e.target.value)}>
-          <option>General Fund</option>
-          <option>Bore Wells — Clean Water</option>
-          <option>Blankets & Winter Relief</option>
-          <option>Children & Orphan Care</option>
-          <option>Telugu Bibles</option>
-          <option>Sewing Machines for Widows</option>
-          <option>Church Planting & Village Work</option>
-          <option>Pastors Bible Conference</option>
-        </select>
-
-        {/* PayPal Button Area */}
-        <div style={{marginTop:6}}>
-          <p style={{fontWeight:700,marginBottom:8}}>PayPal Secure Checkout</p>
-          {!isValid && <p className="small-note" style={{padding:8,background:'#fff4d6',borderRadius:8,border:'1px solid #ecd9a6'}}>Complete name, phone, email and amount to enable PayPal.</p>}
-          {paypalLoadError && <p className="small-note" style={{padding:8,background:'#ffe8e8',borderRadius:8,border:'1px solid #f0b0b0',color:'#8a1a1a'}}>{paypalLoadError} <br/>Set <code>PAYPAL_CLIENT_ID</code> in backend .env and <code>VITE_PAYPAL_CLIENT_ID</code> in frontend for live payments. Sandbox client ID works for testing.</p>}
-          {paypalError && <p className="small-note" style={{padding:8,background:'#ffe8e8',borderRadius:8,border:'1px solid #f0b0b0',color:'#8a1a1a'}}>{paypalError}</p>}
-          <div id="paypal-button-container" style={{minHeight:50,opacity: isValid?1:.55, pointerEvents: isValid?'auto':'none'}} />
-          <p className="small-note" style={{textAlign:'center',marginTop:6}}>🔒 Protected by PayPal • No card stored on our servers</p>
-          {message && <div style={{padding:10,borderRadius:10, background: msgType==='success'?'#e6f7ea': msgType==='error'?'#ffe8e8':'#eef7ef', border:'1px solid '+(msgType==='success'?'#c4e9cc':msgType==='error'?'#f0b0b0':'var(--border)'), fontSize:'.88rem', marginTop:8}}>{message}</div>}
+        <div className="grid grid-2" style={{gap:8}}>
+          <div><label htmlFor="countryCode" style={{fontWeight:700,fontSize:'.82rem'}}>Code</label><input id="countryCode" className="input" type="text" required value={form.countryCode} onChange={e=>update('countryCode',e.target.value)} placeholder="+91"/></div>
+          <div><label htmlFor="donorPhone" style={{fontWeight:700,fontSize:'.82rem'}}>Phone *</label><input id="donorPhone" className="input" type="tel" placeholder="Phone number" required value={form.donorPhone} onChange={e=>update('donorPhone',e.target.value)} /></div>
         </div>
 
-        <details style={{marginTop:8}}>
-          <summary className="small-note" style={{cursor:'pointer'}}>Alternative: Save without PayPal (demo)</summary>
-          <button className="btn" type="submit" disabled={loading} style={{marginTop:8,width:'100%'}}>{loading?'Saving…':'Save Donation Record (no charge)'}</button>
-          <p className="small-note">For testing without PayPal credentials — creates a pending donation for admin review.</p>
+        <div className="grid grid-2" style={{gap:8}}>
+          <div>
+            <label style={{fontWeight:700,fontSize:'.82rem'}}>Amount (USD) *</label>
+            <div className="donation-amounts" style={{gap:6,marginBottom:6}}>
+              {['10','25','50','100','custom'].map(v=> <button key={v} type="button" className={`amount-btn ${activeAmount===v?'active':''}`} onClick={()=>amountClick(v)} style={{padding:'6px 8px',fontSize:'.8rem'}}>{v==='custom'?'Custom':`$${v}`}</button>)}
+            </div>
+            <input id="donationAmount" className="input" type="number" min="1" step="1" value={form.amount} aria-label="Donation amount in USD" placeholder="Amount" onChange={e=>update('amount',e.target.value)} />
+          </div>
+          <div>
+            <label htmlFor="donationPurpose" style={{fontWeight:700,fontSize:'.82rem'}}>Purpose</label>
+            <select id="donationPurpose" className="input" value={form.purpose} onChange={e=>update('purpose',e.target.value)}>
+              <option>General Fund</option><option>Bore Wells — Clean Water</option><option>Blankets & Winter Relief</option><option>Children & Orphan Care</option><option>Telugu Bibles</option><option>Sewing Machines for Widows</option><option>Church Planting & Village Work</option><option>Pastors Bible Conference</option>
+            </select>
+            <label style={{fontWeight:700,fontSize:'.82rem',marginTop:8,display:'block'}}>Frequency</label>
+            <div className="frequency-options" style={{gap:6}}>
+              {['one-time','monthly','yearly'].map(v=> <label key={v} className="choice-pill" style={{padding:'6px 8px',fontSize:'.8rem'}}><input type="radio" name="frequency" value={v} checked={form.frequency===v} onChange={e=>update('frequency',e.target.value)} /> {v==='one-time'?'Once': v[0].toUpperCase()+v.slice(1)}</label>)}
+            </div>
+          </div>
+        </div>
+
+        {isRecurring && <p className="small-note" style={{margin:0,background:'#fff6dc',padding:'6px 8px',border:'1px solid var(--gold-border)'}}>Recurring gifts use PayPal Subscriptions.</p>}
+
+        <div style={{marginTop:2}}>
+          <div style={{display:'flex',justifyContent:'space-between',gap:8,alignItems:'center',marginBottom:6}}>
+            <p style={{fontWeight:700,margin:0,fontSize:'.9rem'}}>PayPal Checkout</p>
+            <span className="small-note">🔒 Secure</span>
+          </div>
+          {!isValid && <p className="small-note" style={{margin:'0 0 6px',padding:'6px 8px',background:'#fff4d6',border:'1px solid #ecd9a6'}}>Complete required fields to enable PayPal.</p>}
+          {paypalLoadError && <p className="small-note" style={{margin:'0 0 6px',padding:'6px 8px',background:'#ffe8e8',border:'1px solid #f0b0b0',color:'#8a1a1a'}}>{paypalLoadError}</p>}
+          {paypalError && <p className="small-note" style={{margin:'0 0 6px',padding:'6px 8px',background:'#ffe8e8',border:'1px solid #f0b0b0',color:'#8a1a1a'}}>{paypalError}</p>}
+          <div id="paypal-button-container" style={{minHeight:45,opacity:isValid?1:.55,pointerEvents:isValid?'auto':'none'}} />
+          {message && <div style={{padding:'8px 10px', background:msgType==='success'?'#e6f7ea':msgType==='error'?'#ffe8e8':'#eef7ef', border:'1px solid '+(msgType==='success'?'#c4e9cc':msgType==='error'?'#f0b0b0':'var(--border)'), fontSize:'.84rem', marginTop:6}}>{message}</div>}
+        </div>
+
+        <details>
+          <summary className="small-note" style={{cursor:'pointer'}}>Save without PayPal (demo)</summary>
+          <button className="btn" type="submit" disabled={loading} style={{marginTop:6,width:'100%'}}>{loading?'Saving…':'Save Donation Record'}</button>
         </details>
       </form>
 
-      <div style={{display:'grid',gap:14}}>
-        <div className="card">
-          <h3>What happens next?</h3>
-          <ol className="small-note" style={{lineHeight:1.9,paddingLeft:18}}>
-            <li>Click PayPal button → secure PayPal window</li>
-            <li>Pay with PayPal balance, card, or bank</li>
-            <li>We capture instantly & email your receipt</li>
-            <li>You get photo updates from the field</li>
-          </ol>
-          <p className="small-note">Questions? <a href="/contact" style={{color:'var(--green)',fontWeight:700}}>Contact donor care →</a></p>
+      <div style={{display:'grid',gap:10}}>
+        <div className="card" style={{padding:14}}>
+          <h3 style={{margin:'0 0 6px',fontSize:'1rem'}}>What happens next</h3>
+          <div className="small-note" style={{lineHeight:1.7}}>1. Pay securely via PayPal<br/>2. Payment captured instantly<br/>3. Receipt emailed to you</div>
         </div>
-        <div className="card" style={{background:'var(--green)',color:'#fff',borderColor:'var(--green)'}}>
-          <h3 style={{color:'#fff',marginTop:0}}>Monthly Miracle</h3>
-          <p style={{opacity:.92}}>Give $25/month and sponsor a child’s learning + meals for a full year. 12 reports, 12 prayers, 12 moments of hope — see your impact unfold.</p>
-          <button className="btn" style={{background:'#fff',color:'var(--green)',borderColor:'#fff',marginTop:8}} onClick={()=>{update('frequency','monthly'); update('amount','25'); setActiveAmount('25'); window.scrollTo({top:0,behavior:'smooth'});}}>Choose $25 Monthly</button>
+        <div className="card" style={{padding:14,background:'var(--green)',color:'#fff',borderColor:'var(--green)'}}>
+          <h3 style={{color:'#fff',margin:'0 0 6px',fontSize:'1rem'}}>Monthly Gift</h3>
+          <p className="small-note" style={{color:'rgba(255,255,255,.92)',margin:'0 0 8px'}}>$25/month supports ongoing care and ministry.</p>
+          <button className="btn" type="button" style={{background:'#fff',color:'var(--green)',borderColor:'#fff'}} onClick={()=>{update('frequency','monthly'); update('amount','25'); setActiveAmount('25'); window.scrollTo({top:0,behavior:'smooth'});}}>Choose $25 Monthly</button>
         </div>
-        <div className="admin-card">
-          <strong style={{fontSize:'.86rem'}}>Need a tax receipt?</strong>
-          <p className="small-note">All completed PayPal gifts generate an official receipt. For wires/stock gifts, email {org.email}.</p>
+        <div className="admin-card" style={{padding:12}}>
+          <strong style={{fontSize:'.84rem'}}>Need help?</strong>
+          <p className="small-note" style={{margin:'4px 0 0'}}>{org.email || 'dwellforchrist@gmail.com'} · {org.phone || '+91 9182580729'}</p>
         </div>
       </div>
     </div></section>
