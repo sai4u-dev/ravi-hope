@@ -4,6 +4,9 @@ import { defaultData } from '../../context/ContentContext.jsx';
 
 const TABS=['Org','Hero','Impact','Programs','Projects','Beliefs','Vision','Gallery','Testimonials','News','About','FAQs','More'];
 
+const FALLBACK_IMG='https://images.unsplash.com/photo-1488521787991-ed7bbaae773c?auto=format&fit=crop&w=500&q=70';
+const hideBrokenImg=(e)=>{ e.currentTarget.onerror=null; e.currentTarget.src=FALLBACK_IMG; };
+
 export default function ContentEditor(){
   const [data,setData]=useState(null);
   const [tab,setTab]=useState('Org');
@@ -122,7 +125,7 @@ function ImageField({value,onChange,uploadImage,label}){
         }}/>
       </label>
     </div>
-    {value && <img src={value.startsWith('http')?value: `${API_URL}${value}`} alt="preview" style={{width:120,height:80,objectFit:'cover',borderRadius:10,border:'1px solid var(--border)',marginTop:8}}/>}
+    {value && <img src={value.startsWith('http')?value: `${API_URL}${value}`} onError={hideBrokenImg} alt="preview" style={{width:120,height:80,objectFit:'cover',borderRadius:10,border:'1px solid var(--border)',marginTop:8}}/>}
   </div>;
 }
 
@@ -176,7 +179,7 @@ function HeroTab({data,setData,uploadImage}){
       <p style={{fontWeight:700}}>Hero Images (6 recommended)</p>
       <div style={{display:'grid',gap:10}}>
         {(h.images||[]).map((img,i)=> <div key={i} style={{display:'flex',gap:8,alignItems:'center'}}>
-          <img src={img.startsWith('http')?img:`${API_URL}${img}`} alt="" style={{width:60,height:40,objectFit:'cover',borderRadius:8,border:'1px solid var(--border)'}}/>
+          <img src={img.startsWith('http')?img:`${API_URL}${img}`} onError={hideBrokenImg} alt="" style={{width:60,height:40,objectFit:'cover',borderRadius:8,border:'1px solid var(--border)'}}/>
           <input className="input" value={img} onChange={e=>{const arr=[...(h.images||[])]; arr[i]=e.target.value; upd('images',arr);}} style={{flex:1}}/>
           <label className="btn">Replace<input type="file" hidden accept="image/*" onChange={async e=>{const f=e.target.files?.[0]; if(!f) return; const url=await uploadImage(f); if(url){const arr=[...(h.images||[])]; arr[i]=url; upd('images',arr);}}} /></label>
           <button className="btn" onClick={()=>{const arr=[...(h.images||[])]; arr.splice(i,1); upd('images',arr);}}>Remove</button>
@@ -248,7 +251,7 @@ function GalleryTab({data,setData,uploadImage}){
   return <div className="admin-form">
     <div style={{display:'grid',gridTemplateColumns:'repeat(auto-fill,minmax(240px,1fr))',gap:12}}>
       {items.map((g,i)=> <div key={i} className="admin-card" style={{padding:10}}>
-        <img src={g.src?.startsWith('http')?g.src:`${API_URL}${g.src}`} alt={g.alt} style={{width:'100%',height:110,objectFit:'cover',borderRadius:10,border:'1px solid var(--border)'}}/>
+        <img src={g.src?.startsWith('http')?g.src:`${API_URL}${g.src}`} onError={hideBrokenImg} alt={g.alt} style={{width:'100%',height:110,objectFit:'cover',borderRadius:10,border:'1px solid var(--border)'}}/>
         <select className="input" value={g.category} onChange={e=>upd(i,'category',e.target.value)} style={{marginTop:8}}>{['bore-wells','blankets','children','bibles','sewing','church-work','conference','general'].map(c=> <option key={c} value={c}>{c}</option>)}</select>
         <input className="input" value={g.alt||''} onChange={e=>upd(i,'alt',e.target.value)} placeholder="Alt text" style={{marginTop:8}}/>
         <input className="input" value={g.src||''} onChange={e=>upd(i,'src',e.target.value)} placeholder="Image URL" style={{marginTop:8}}/>

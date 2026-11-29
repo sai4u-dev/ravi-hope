@@ -2,6 +2,7 @@ import { Link } from "react-router-dom";
 import { useContent } from "../context/ContentContext.jsx";
 import { API_URL } from "../api.js";
 import useReveal from "../hooks/useReveal.js";
+import ImageCarousel from "../components/ImageCarousel.jsx";
 
 const FALLBACK_IMG = "https://images.unsplash.com/photo-1488521787991-ed7bbaae773c?auto=format&fit=crop&w=800&q=70";
 
@@ -56,18 +57,7 @@ export default function Home() {
             </div>
           </div>
           <div className="reveal">
-            <div className="hero-tinker" aria-label="Ministry images">
-              {(hero.images || []).slice(0, 6).map((src, i) => (
-                <figure key={i} className="tinker-card">
-                  <img
-                    src={resolveImg(src)}
-                    onError={onImgError}
-                    alt={`Dwell For Christ ministry ${i + 1}`}
-                    loading="lazy"
-                  />
-                </figure>
-              ))}
-            </div>
+            <ImageCarousel images={(hero.images || []).map(resolveImg)} alt="Dwell For Christ ministry" />
             <p className="hero-note">
               Every gift is stewarded in love — bore wells, blankets, Bibles,
               sewing machines, children care & pastor training across Andhra
