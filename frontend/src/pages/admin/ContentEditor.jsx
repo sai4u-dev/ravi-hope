@@ -224,7 +224,16 @@ function ProgramsTab({data,setData,uploadImage}){
     ws['!cols']=[{wch:6},{wch:28},{wch:18},{wch:14},{wch:14},{wch:60},{wch:40}];
     const wb=XLSX.utils.book_new();
     XLSX.utils.book_append_sheet(wb,ws,'Programs & Dates');
-    XLSX.writeFile(wb,'hopebridge-programs-and-dates.xlsx');
+    const out=XLSX.write(wb,{bookType:'xlsx',type:'array'});
+    const blob=new Blob([out],{type:'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet'});
+    const url=URL.createObjectURL(blob);
+    const a=document.createElement('a');
+    a.href=url;
+    a.download='hopebridge-programs-and-dates.xlsx';
+    document.body.appendChild(a);
+    a.click();
+    a.remove();
+    setTimeout(()=>URL.revokeObjectURL(url),1000);
   };
   return <div className="admin-form">
     <div style={{display:'flex',justifyContent:'space-between',alignItems:'center',gap:8,flexWrap:'wrap'}}>
