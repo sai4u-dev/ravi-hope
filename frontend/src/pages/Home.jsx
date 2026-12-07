@@ -31,7 +31,7 @@ export default function Home() {
 
   return (
     <>
-      <section className="hero">
+      <section className="hero hero-skin">
         <div className="container hero-grid">
           <div className="reveal">
             <p className="eyebrow">{hero.eyebrow}</p>

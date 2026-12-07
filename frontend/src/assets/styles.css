@@ -526,3 +526,47 @@ h2{font-size:clamp(1.15rem,1.8vw,1.5rem)}
 [data-theme="dark"] .carousel-btn{background:rgba(19,37,47,.9);color:var(--text)}
 @media(max-width:900px){.carousel{height:280px}}
 @media(max-width:520px){.carousel{height:220px}.carousel-btn{width:30px;height:30px;font-size:1.1rem}}
+
+/* Minimal flat hero skin */
+.hero-skin{
+  background:var(--bg);
+  border-bottom:1px solid var(--border);
+  padding:30px 0 24px;
+}
+.hero-skin h1{
+  font-family:inherit;
+  letter-spacing:-.03em;
+  font-weight:800;
+  max-width:640px;
+}
+.hero-skin .eyebrow{
+  font-family:inherit;
+  text-transform:uppercase;
+  letter-spacing:.14em;
+  font-size:.72rem;
+  color:var(--green);
+}
+.hero-skin .scripture-box{
+  background:var(--surface);
+  border:1px solid var(--border);
+  border-left:3px solid var(--green);
+  padding:8px 10px;
+  font-size:.86rem;
+}
+.hero-skin .trust-strip span{
+  background:var(--surface);
+  border:1px solid var(--border);
+  border-radius:2px;
+  font-size:.68rem;
+  padding:5px 8px;
+}
+.hero-skin .hero-note{
+  background:var(--surface);
+  border:1px solid var(--border);
+  color:var(--muted);
+  font-size:.78rem;
+  padding:8px;
+}
+.hero-skin .carousel{height:320px}
+@media(max-width:900px){.hero-skin .carousel{height:240px}}
+@media(max-width:520px){.hero-skin .carousel{height:200px}}

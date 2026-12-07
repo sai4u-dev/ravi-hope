@@ -34,6 +34,7 @@ export default function Programs() {
       {programs.length ? programs.map(p => <article key={p.key} id={p.key} className="card reveal" style={{ scrollMarginTop: 90 }}>
         <div className="program-icon">{p.icon}</div>
         <h2>{p.title}</h2>
+        {(p.date || p.time) && <p className="small-note" style={{ margin: '4px 0', color: 'var(--green)', fontWeight: 700 }}>{p.date || 'Date TBA'}{p.time ? ` · ${p.time}` : ''}</p>}
         <p className="small-note">{p.description}</p>
         {p.image && <img src={resolve(p.image)} onError={(e) => { e.currentTarget.onerror = null; e.currentTarget.src = FALLBACK; }} alt={p.title} style={{ width: '100%', height: 200, objectFit: 'cover', borderRadius: 12, marginTop: 10, border: '1px solid var(--border)' }} />}
         <div style={{ marginTop: 10 }}><Link className="btn btn-primary" to={`/donate?purpose=${encodeURIComponent(p.title)}`}>Sponsor {p.title} →</Link></div>

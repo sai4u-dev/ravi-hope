@@ -209,18 +209,43 @@ function ImpactTab({data,setData}){
 function ProgramsTab({data,setData,uploadImage}){
   const progs=data.programs||[];
   const upd=(i,k,v)=>{ const arr=[...progs]; arr[i]={...arr[i],[k]:v}; setData({...data,programs:arr}); };
+  const exportExcel=async()=>{
+    const XLSX=await import('xlsx');
+    const rows=progs.map((p,i)=>({
+      'S.No': i+1,
+      'Program': p.title||'',
+      'Key': p.key||'',
+      'Date': p.date||'',
+      'Time': p.time||'',
+      'Description': p.description||'',
+      'Image': p.image||'',
+    }));
+    const ws=XLSX.utils.json_to_sheet(rows);
+    ws['!cols']=[{wch:6},{wch:28},{wch:18},{wch:14},{wch:14},{wch:60},{wch:40}];
+    const wb=XLSX.utils.book_new();
+    XLSX.utils.book_append_sheet(wb,ws,'Programs & Dates');
+    XLSX.writeFile(wb,'hopebridge-programs-and-dates.xlsx');
+  };
   return <div className="admin-form">
+    <div style={{display:'flex',justifyContent:'space-between',alignItems:'center',gap:8,flexWrap:'wrap'}}>
+      <p className="small-note" style={{margin:0}}>Add the date and time each program was completed. Export an Excel sheet for funders.</p>
+      <button className="btn btn-primary" onClick={exportExcel} disabled={!progs.length}>⬇ Export Excel (Programs + Dates)</button>
+    </div>
     {progs.map((p,i)=> <div key={p.key||i} className="admin-card">
       <div className="field-row">
         <Field label="Key (slug)"><input className="input" value={p.key} onChange={e=>upd(i,'key',e.target.value)} /></Field>
         <Field label="Icon"><input className="input" value={p.icon} onChange={e=>upd(i,'icon',e.target.value)} /></Field>
       </div>
       <Field label="Title"><input className="input" value={p.title} onChange={e=>upd(i,'title',e.target.value)} /></Field>
+      <div className="field-row">
+        <Field label="Date"><input className="input" type="date" value={p.date||''} onChange={e=>upd(i,'date',e.target.value)} /></Field>
+        <Field label="Time"><input className="input" type="time" value={p.time||''} onChange={e=>upd(i,'time',e.target.value)} /></Field>
+      </div>
       <Field label="Description"><textarea rows={2} value={p.description} onChange={e=>upd(i,'description',e.target.value)} /></Field>
       <ImageField value={p.image} onChange={v=>upd(i,'image',v)} uploadImage={uploadImage} label="Program Image" />
       <button className="btn" style={{marginTop:10}} onClick={()=>{const arr=[...progs]; arr.splice(i,1); setData({...data,programs:arr});}}>Remove Program</button>
     </div>)}
-    <button className="btn btn-soft" onClick={()=> setData({...data,programs:[...progs,{key:'new-'+Date.now(),title:'New Program',icon:'✦',description:'Describe impact.',image:'https://images.unsplash.com/photo-1488521787991-ed7bbaae773c?auto=format&fit=crop&w=500&q=70'}]})}>+ Add Program</button>
+    <button className="btn btn-soft" onClick={()=> setData({...data,programs:[...progs,{key:'new-'+Date.now(),title:'New Program',icon:'✦',date:'',time:'',description:'Describe impact.',image:'https://images.unsplash.com/photo-1488521787991-ed7bbaae773c?auto=format&fit=crop&w=500&q=70'}]})}>+ Add Program</button>
   </div>;
 }
 
