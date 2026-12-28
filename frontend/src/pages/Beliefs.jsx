@@ -16,7 +16,7 @@ export default function Beliefs() {
       {beliefs.length ? beliefs.map((b, i) => <div key={i} className="card reveal">
         <p className="eyebrow">{String(i + 1).padStart(2, '0')}</p>
         <h3>{b.title}</h3>
-        <p style={{ fontFamily: 'Fraunces, serif', fontSize: '.92rem', color: '#5a4310', background: 'var(--gold-soft)', border: '1px solid var(--gold-border)', borderRadius: 10, padding: '8px 12px' }}>{b.verse}</p>
+        <p style={{ fontFamily: 'Google Sans, sans-serif', fontSize: '.92rem', color: '#5a4310', background: 'var(--gold-soft)', border: '1px solid var(--gold-border)', borderRadius: 10, padding: '8px 12px' }}>{b.verse}</p>
         <p className="small-note" style={{ marginTop: 8 }}>{b.desc}</p>
       </div>) : <p className="small-note">Beliefs loading… publish from Admin → Content → Beliefs.</p>}
     </div></section>

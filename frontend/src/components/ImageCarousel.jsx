@@ -36,64 +36,66 @@ export default function ImageCarousel({
   if (!count) return null;
 
   return (
-    <div className="carousel" aria-roledescription="carousel" aria-label={alt}>
-      <div
-        className="carousel-track"
-        style={{ transform: `translateX(-${index * 100}%)` }}
-      >
-        {slides.map((src, i) => (
-          <div className="carousel-slide" key={i} aria-hidden={i !== index}>
-            <img
-              src={src}
-              onError={onImgError}
-              alt={`${alt} ${i + 1}`}
-              loading={i === 0 ? "eager" : "lazy"}
-              onTouchStart={(e) => {
-                touchX.current = e.touches[0].clientX;
-              }}
-              onTouchEnd={(e) => {
-                if (touchX.current === null) return;
-                const diff = e.changedTouches[0].clientX - touchX.current;
-                if (Math.abs(diff) > 40) go(index + (diff < 0 ? 1 : -1));
-                touchX.current = null;
-              }}
-            />
-          </div>
-        ))}
-      </div>
-
-      {count > 1 && (
-        <>
-          <button
-            type="button"
-            className="carousel-btn prev"
-            onClick={() => go(index - 1)}
-            aria-label="Previous image"
-          >
-            ‹
-          </button>
-          <button
-            type="button"
-            className="carousel-btn next"
-            onClick={() => go(index + 1)}
-            aria-label="Next image"
-          >
-            ›
-          </button>
-          <div className="carousel-dots">
-            {slides.map((_, i) => (
-              <button
-                type="button"
-                key={i}
-                className={i === index ? "active" : ""}
-                onClick={() => go(i)}
-                aria-label={`Go to image ${i + 1}`}
-                aria-current={i === index}
+    <div className="carousel-wrap" aria-roledescription="carousel" aria-label={alt}>
+      <div className="carousel">
+        <div
+          className="carousel-track"
+          style={{ transform: `translateX(-${index * 100}%)` }}
+        >
+          {slides.map((src, i) => (
+            <div className="carousel-slide" key={i} aria-hidden={i !== index}>
+              <img
+                src={src}
+                onError={onImgError}
+                alt={`${alt} ${i + 1}`}
+                loading={i === 0 ? "eager" : "lazy"}
+                onTouchStart={(e) => {
+                  touchX.current = e.touches[0].clientX;
+                }}
+                onTouchEnd={(e) => {
+                  if (touchX.current === null) return;
+                  const diff = e.changedTouches[0].clientX - touchX.current;
+                  if (Math.abs(diff) > 40) go(index + (diff < 0 ? 1 : -1));
+                  touchX.current = null;
+                }}
               />
-            ))}
-          </div>
-        </>
-      )}
+            </div>
+          ))}
+        </div>
+
+        {count > 1 && (
+          <>
+            <button
+              type="button"
+              className="carousel-btn prev"
+              onClick={() => go(index - 1)}
+              aria-label="Previous image"
+            >
+              ‹
+            </button>
+            <button
+              type="button"
+              className="carousel-btn next"
+              onClick={() => go(index + 1)}
+              aria-label="Next image"
+            >
+              ›
+            </button>
+            <div className="carousel-dots">
+              {slides.map((_, i) => (
+                <button
+                  type="button"
+                  key={i}
+                  className={i === index ? "active" : ""}
+                  onClick={() => go(i)}
+                  aria-label={`Go to image ${i + 1}`}
+                  aria-current={i === index}
+                />
+              ))}
+            </div>
+          </>
+        )}
+      </div>
 
       <div className="carousel-thumbs">
         {slides.map((src, i) => (
