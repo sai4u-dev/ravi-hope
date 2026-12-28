@@ -393,15 +393,28 @@ p { margin-bottom: 10px; }
   height: 420px;
 }
 
-.carousel-thumbs {
+.carousel-wrap {
   display: flex;
+  gap: 10px;
+  align-items: stretch;
+}
+
+.hero-only .carousel {
+  flex: 1;
+  min-width: 0;
+}
+
+.carousel-thumbs {
+  order: -1;
+  display: flex;
+  flex-direction: column;
   gap: 8px;
-  justify-content: center;
-  flex-wrap: wrap;
-  margin-top: 10px;
+  overflow-y: auto;
+  scrollbar-width: thin;
 }
 
 .carousel-thumbs button {
+  flex: 0 0 auto;
   width: 90px;
   height: 60px;
   padding: 0;
@@ -427,9 +440,17 @@ p { margin-bottom: 10px; }
     height: 260px;
   }
 
+  .carousel-wrap {
+    gap: 8px;
+  }
+
+  .carousel-thumbs {
+    gap: 6px;
+  }
+
   .carousel-thumbs button {
-    width: 64px;
-    height: 44px;
+    width: 56px;
+    height: 40px;
   }
 }
 
