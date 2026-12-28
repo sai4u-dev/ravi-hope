@@ -36,14 +36,7 @@ const DEFAULT_DATA = {
     "subtitle": "Founded by Talluri Joseph in the 1980s and carried forward by Talluri Suresh Paul & Talluri Roni Joseph. We plant churches, drill bore wells, feed the hungry, clothe the poor, equip widows, give Bibles and train pastors across tribal and remote villages.",
     "ctaPrimary": "Donate Now",
     "ctaSecondary": "Explore Our Mission",
-    "images": [
-      "https://images.unsplash.com/photo-1488521787991-ed7bbaae773c?auto=format&fit=crop&w=500&q=70",
-      "https://images.unsplash.com/photo-1509099836639-18ba1795216d?auto=format&fit=crop&w=500&q=70",
-      "https://images.unsplash.com/photo-1469571486292-0ba58a3f068b?auto=format&fit=crop&w=500&q=70",
-      "https://images.unsplash.com/photo-1593113598332-cd288d649433?auto=format&fit=crop&w=500&q=70",
-      "https://images.unsplash.com/photo-1541919329513-35f7af297129?auto=format&fit=crop&w=500&q=70",
-      "https://images.unsplash.com/photo-1503676260728-1c00da094a0b?auto=format&fit=crop&w=500&q=70"
-    ]
+    "images": []
   },
   "pillars": [
     "Love God",
@@ -95,49 +88,49 @@ const DEFAULT_DATA = {
       "title": "Bore Wells — Clean Water",
       "icon": "💧",
       "description": "Free bore wells for poor churches & villages in Andhra Pradesh. Water is life — your gift gives hundreds safe water.",
-      "image": "https://images.unsplash.com/photo-1541919329513-35f7af297129?auto=format&fit=crop&w=1000&q=80"
+      "image": ""
     },
     {
       "key": "blankets",
       "title": "Blankets & Winter Relief",
       "icon": "🧣",
       "description": "Blankets, mosquito nets and sweaters for elderly, widows, orphans and remote tribal families each winter.",
-      "image": "https://images.unsplash.com/photo-1593113598332-cd288d649433?auto=format&fit=crop&w=1000&q=80"
+      "image": ""
     },
     {
       "key": "children",
       "title": "Children & Orphan Care",
       "icon": "🧒",
       "description": "Food, clothing, shelter, schooling and love for orphans, poor and daily-labour families. Many church members are children in need.",
-      "image": "https://images.unsplash.com/photo-1488521787991-ed7bbaae773c?auto=format&fit=crop&w=1000&q=80"
+      "image": ""
     },
     {
       "key": "bibles",
       "title": "Telugu Bibles",
       "icon": "📖",
       "description": "Bibles for the poor, elderly, widows, handicapped and newly baptized believers who cannot afford one.",
-      "image": "https://images.unsplash.com/photo-1504052434569-70ad5836ab65?auto=format&fit=crop&w=1000&q=80"
+      "image": ""
     },
     {
       "key": "sewing",
       "title": "Sewing Machines for Widows",
       "icon": "🧵",
       "description": "A sewing machine gives a destitute widow dignity — repair clothes, earn a living, support her children.",
-      "image": "https://images.unsplash.com/photo-1558769132-cb1aea458c5e?auto=format&fit=crop&w=1000&q=80"
+      "image": ""
     },
     {
       "key": "church-work",
       "title": "Church Planting & Village Work",
       "icon": "⛪",
       "description": "Gospel to unreached places, strengthening churches spiritually and morally, serving orphans, poor and labourers.",
-      "image": "https://images.unsplash.com/photo-1438032005730-c779502df39b?auto=format&fit=crop&w=1000&q=80"
+      "image": ""
     },
     {
       "key": "conference",
       "title": "Pastors Bible Conference",
       "icon": "🤝",
       "description": "Unity, training and deepening of God's Word so pastors better serve communities and spread salvation.",
-      "image": "https://images.unsplash.com/photo-1475721027785-f74eccf877e2?auto=format&fit=crop&w=1000&q=80"
+      "image": ""
     }
   ],
   "projects": [
@@ -146,7 +139,7 @@ const DEFAULT_DATA = {
       "status": "Current",
       "category": "Bore Wells",
       "progress": 72,
-      "image": "https://images.unsplash.com/photo-1541919329513-35f7af297129?auto=format&fit=crop&w=1200&q=80",
+      "image": "",
       "description": "Water is life, yet many have no clean water. We drill free bore wells for needy churches in Andhra Pradesh. Contact us to sponsor a well."
     },
     {
@@ -154,7 +147,7 @@ const DEFAULT_DATA = {
       "status": "Current",
       "category": "Blankets",
       "progress": 64,
-      "image": "https://images.unsplash.com/photo-1593113598332-cd288d649433?auto=format&fit=crop&w=1200&q=80",
+      "image": "",
       "description": "Each winter we visit elderly, widows, orphans and tribal hamlets with blankets, mosquito nets and sweaters — plus the Word of God. New or used clothes welcome."
     },
     {
@@ -162,7 +155,7 @@ const DEFAULT_DATA = {
       "status": "Current",
       "category": "Children",
       "progress": 58,
-      "image": "https://images.unsplash.com/photo-1488521787991-ed7bbaae773c?auto=format&fit=crop&w=1200&q=80",
+      "image": "",
       "description": "Food, clothing, shelter and schooling for orphans, poor children and elderly. Evangelizing the unreached, caring for persecuted Christians."
     },
     {
@@ -170,7 +163,7 @@ const DEFAULT_DATA = {
       "status": "Current",
       "category": "Bibles",
       "progress": 81,
-      "image": "https://images.unsplash.com/photo-1504052434569-70ad5836ab65?auto=format&fit=crop&w=1200&q=80",
+      "image": "",
       "description": "Everyone deserves a Bible. We give Telugu Bibles to the poor, aged, widows, handicapped and newly baptized. Help bring hope through your donation."
     },
     {
@@ -178,7 +171,7 @@ const DEFAULT_DATA = {
       "status": "Current",
       "category": "Sewing Machines",
       "progress": 47,
-      "image": "https://images.unsplash.com/photo-1558769132-cb1aea458c5e?auto=format&fit=crop&w=1200&q=80",
+      "image": "",
       "description": "Widows left without support receive a sewing machine — a way to repair clothes and earn a living by sewing for others."
     },
     {
@@ -186,7 +179,7 @@ const DEFAULT_DATA = {
       "status": "Current",
       "category": "Church Work",
       "progress": 69,
-      "image": "https://images.unsplash.com/photo-1438032005730-c779502df39b?auto=format&fit=crop&w=1200&q=80",
+      "image": "",
       "description": "Following God's righteousness to unreached places. Strengthening the Lord's work spiritually and morally among orphans, poor and labourers."
     },
     {
@@ -194,7 +187,7 @@ const DEFAULT_DATA = {
       "status": "Completed",
       "category": "Bible Conference",
       "progress": 100,
-      "image": "https://images.unsplash.com/photo-1475721027785-f74eccf877e2?auto=format&fit=crop&w=1200&q=80",
+      "image": "",
       "description": "Pastors sharpen skills, deepen understanding of God's Word and unite to serve communities and spread salvation. Completed with joy — next edition planned."
     }
   ],
@@ -330,48 +323,7 @@ const DEFAULT_DATA = {
       "quote": "I was baptized last year and wept when I received my own Telugu Bible. Now I read daily and share with neighbours."
     }
   ],
-  "gallery": [
-    {
-      "category": "bore-wells",
-      "src": "https://images.unsplash.com/photo-1541919329513-35f7af297129?auto=format&fit=crop&w=1000&q=80",
-      "alt": "Clean water bore well serving village church"
-    },
-    {
-      "category": "blankets",
-      "src": "https://images.unsplash.com/photo-1593113598332-cd288d649433?auto=format&fit=crop&w=1000&q=80",
-      "alt": "Blanket and relief distribution"
-    },
-    {
-      "category": "children",
-      "src": "https://images.unsplash.com/photo-1488521787991-ed7bbaae773c?auto=format&fit=crop&w=1000&q=80",
-      "alt": "Children receiving care and food"
-    },
-    {
-      "category": "bibles",
-      "src": "https://images.unsplash.com/photo-1504052434569-70ad5836ab65?auto=format&fit=crop&w=1000&q=80",
-      "alt": "Telugu Bibles for new believers"
-    },
-    {
-      "category": "sewing",
-      "src": "https://images.unsplash.com/photo-1558769132-cb1aea458c5e?auto=format&fit=crop&w=1000&q=80",
-      "alt": "Sewing machine empowering widows"
-    },
-    {
-      "category": "church-work",
-      "src": "https://images.unsplash.com/photo-1438032005730-c779502df39b?auto=format&fit=crop&w=1000&q=80",
-      "alt": "Village church gathering"
-    },
-    {
-      "category": "conference",
-      "src": "https://images.unsplash.com/photo-1475721027785-f74eccf877e2?auto=format&fit=crop&w=1000&q=80",
-      "alt": "Pastors Bible Conference"
-    },
-    {
-      "category": "children",
-      "src": "https://images.unsplash.com/photo-1497633762265-9d179a990aa6?auto=format&fit=crop&w=1000&q=80",
-      "alt": "Sunday School children learning"
-    }
-  ],
+  "gallery": [],
   "news": [
     {
       "title": "Winter Blanket Outreach — elderly, widows & tribal hamlets served",
@@ -418,9 +370,191 @@ const DEFAULT_DATA = {
     "mapQuery": "Pathamaguluru, Prakasam District, Andhra Pradesh 523302"
   },
   "donateInfo": {
+    "eyebrow": "Secure • PayPal Protected",
     "title": "Welcome to our donation page!",
     "text": "We are a ministry committed to spreading the gospel and helping those in need — to fulfil God's desire that the gospel 'shall be preached in all the world for a witness unto all nations' (Matthew 24:14). We evangelize the unreached, plant churches, drill bore wells, care for orphans and elderly, distribute Telugu Bibles, help persecuted Christians and assist the poor. Every gift brings us one step closer. No donation is too small — every dollar counts.",
-    "phoneNote": "To give, donate online via PayPal, call +91-9885674515 / +91-9182580729, or email dwellforchrist@gmail.com. To mail: Dwell for Christ, Santhamaguluru, Prakasam District, Andhra Pradesh 523302."
+    "phoneNote": "To give, donate online via PayPal, call +91-9885674515 / +91-9182580729, or email dwellforchrist@gmail.com. To mail: Dwell for Christ, Santhamaguluru, Prakasam District, Andhra Pradesh 523302.",
+    "tiers": [
+      { "amount": "$10", "label": "Telugu Bible" },
+      { "amount": "$25", "label": "Blanket kit" },
+      { "amount": "$50", "label": "Sewing share" },
+      { "amount": "$100", "label": "Bore well share" }
+    ],
+    "amounts": ["10", "25", "50", "100"],
+    "purposes": [
+      "General Fund",
+      "Bore Wells — Clean Water",
+      "Blankets & Winter Relief",
+      "Children & Orphan Care",
+      "Telugu Bibles",
+      "Sewing Machines for Widows",
+      "Church Planting & Village Work",
+      "Pastors Bible Conference"
+    ],
+    "formTitle": "Donate",
+    "paypalHeading": "PayPal Checkout",
+    "secureLabel": "🔒 Secure",
+    "invalidNote": "Complete required fields to enable PayPal.",
+    "recurringNote": "Recurring gifts use PayPal Subscriptions.",
+    "stepsTitle": "What happens next",
+    "steps": [
+      "Pay securely via PayPal",
+      "Payment captured instantly",
+      "Receipt emailed to you"
+    ],
+    "monthlyTitle": "Monthly Gift",
+    "monthlyText": "$25/month supports ongoing care and ministry.",
+    "monthlyButton": "Choose $25 Monthly",
+    "helpTitle": "Need help?",
+    "demoSummary": "Save without PayPal (demo)",
+    "demoButton": "Save Donation Record",
+    "savingButton": "Saving…"
+  },
+  "pages": {
+    "home": {
+      "serviceEyebrow": "Join us in person",
+      "serviceTitle": "Service Times",
+      "serviceButton": "Lets Hope to Jesus",
+      "missionEyebrow": "Our Mission",
+      "missionTitle": "Share the Gospel. Strengthen the Church. Serve the poor.",
+      "missionText": "Our mission is to share the gospel of Jesus Christ with all mankind — to strengthen morally and also strengthen the Lord's work in spiritual way.",
+      "visionButton": "Our Vision",
+      "beliefsButton": "What We Believe",
+      "ministriesEyebrow": "Ministries",
+      "ministriesTitle": "Seven ways your love reaches villages",
+      "ministriesText": "Bore wells, blankets, children, Bibles, sewing machines, church work & Bible conferences.",
+      "ministriesButton": "All Ministries →",
+      "programLinkText": "Learn more →",
+      "testimonialsEyebrow": "Voices",
+      "testimonialsTitle": "Fruit from the field",
+      "scriptureEyebrow": "Scripture",
+      "scriptureNote": "No donation is too small. Every dollar preaches, feeds, clothes and waters in Jesus' name.",
+      "scriptureButton": "Contact"
+    },
+    "about": {
+      "eyebrow": "About Us — South India Church Mission",
+      "lead": "Hope to Millions Ministry — a beacon of hope & compassion initiated by Talluri Joseph in the 1980s, carried by Talluri Suresh Paul, expanded by Talluri Roni Joseph since 2012.",
+      "storyTitle": "Our Story",
+      "scriptures": [
+        "“So do not fear, for I am with you... I will strengthen you and help you.” — Isaiah 41:10",
+        "“Therefore go and make disciples of all nations...” — Matthew 28:19-20"
+      ],
+      "storyNote": "Being a Christian where Christianity is only 2.3% is challenging — yet we shine light in darkness with hope, healing and the gospel. Thank you for standing with us.",
+      "visionTitle": "Vision",
+      "missionTitle": "Mission",
+      "leadershipTitle": "Leadership",
+      "leadershipEmpty": "Leadership profiles coming soon.",
+      "valuesEyebrow": "Love God • Connect Poor • Feed Hungry • Spread the Word",
+      "valuesTitle": "What guides our work.",
+      "valuesEmpty": "Values coming soon.",
+      "ctaTitle": "Partner with a village church today",
+      "ctaText": "Bore wells, Bibles, blankets, sewing machines — every gift preaches where Christ is not known.",
+      "ctaButton": "Read Our Vision"
+    },
+    "programs": {
+      "eyebrow": "Ministries — Seven expressions of love",
+      "title": "From wells to Bibles to widows: practical gospel.",
+      "lead": "Each ministry serves poor churches & villages in Andhra Pradesh — spiritually and morally strengthening where the Gospel is not known.",
+      "ctaTitle": "Ready to fund hope?",
+      "ctaText": "Choose Bore Wells, Blankets, Children, Bibles, Sewing Machines, Church Work or Bible Conference on the donation page.",
+      "empty": "Ministries loading… if empty, publish from Admin → Content → Programs."
+    },
+    "projects": {
+      "eyebrow": "Projects — Past, present & next wells",
+      "title": "Current campaigns and completed impact.",
+      "lead": "Blankets • Children • Bore Wells • Bibles • Sewing Machines • Church Work • Bible Conference. Every campaign is donor-funded, field-verified and prayerfully reported.",
+      "currentTitle": "Current Projects",
+      "currentNote": "Your donation can make a difference in hundreds of lives.",
+      "currentEmpty": "No current projects yet. Add one from Admin → Content → Projects.",
+      "completedTitle": "Completed & Ongoing Celebrations",
+      "completedEmpty": "Completed stories will appear here."
+    },
+    "gallery": {
+      "eyebrow": "Gallery — Moments of service & dignity",
+      "title": "See love in action across South India.",
+      "lead": "Bore wells, blanket outreaches, Bible gifts, sewing machines, village churches & conferences. Click any image to view. Every image editable from admin.",
+      "empty": "No images in this category yet."
+    },
+    "news": {
+      "eyebrow": "Updates — News, reports & prayer letters",
+      "title": "Stewardship means honest, timely stories.",
+      "lead": "Wells dedicated, blankets shared, pastors united — follow the fruit of your prayers and gifts.",
+      "empty": "No news yet. Publish from Admin → Content → News.",
+      "readMore": "Ask about this →",
+      "faqsTitle": "Frequently asked",
+      "faqsNote": "Mail gifts to:",
+      "faqsEmpty": "FAQs loading…"
+    },
+    "beliefs": {
+      "eyebrow": "What We Believe — Core Beliefs and Values",
+      "title": "Rooted in the timeless wisdom of the Bible.",
+      "lead": "Our guiding principles shape every well we drill, every Bible we give, every widow we equip. Faith-based philosophy for ministry & life.",
+      "empty": "Beliefs loading… publish from Admin → Content → Beliefs.",
+      "joinEyebrow": "Join us",
+      "joinTitle": "Come find out how you can be part of this vision.",
+      "joinText": "Plan your first visit by emailing",
+      "joinButtonVision": "Read Our Vision",
+      "joinButtonContact": "Contact Us"
+    },
+    "vision": {
+      "eyebrow": "Our Vision — What We Do",
+      "callTitle": "The Call",
+      "callScripture": "“Our love stems from the fact that God loved us first.” — 1 John 4:19",
+      "leastTitle": "Serving the Least",
+      "leastScripture": "“Whatever you did for the least... you did for me.” — Matthew 25:40",
+      "inviteButton": "Email Us",
+      "empty": "Vision text loading…"
+    },
+    "contact": {
+      "eyebrow": "Contact Us",
+      "title": "Send us an email — we reply at our earliest convenience.",
+      "lead": "For donations, partnerships, prayer requests, church collaborations and media — call, email or visit Pathamaguluru.",
+      "formTitle": "Send a Message",
+      "findTitle": "Find Us",
+      "responseNote": "Response < 48h",
+      "secureNote": "PayPal Secure"
+    },
+    "volunteer": {
+      "eyebrow": "Serve — Prayer • Giving • Going",
+      "title": "Share not only the gospel, but your very self. (1 Thess 2:8)",
+      "lead": "Volunteers support bore-well dedications, blanket outreaches, Bible distribution, sewing training, children care, conferences, media, prayer and fundraising — side by side with village pastors.",
+      "waysTitle": "Ways to serve",
+      "waysText": "Prayer Partner · Bore-Well Sponsor · Bible Giver · Blanket Drive · Sewing Trainer · Teacher · Medical Help · Media & Translation · Conference Volunteer",
+      "formTitle": "Volunteer Registration",
+      "skills": [
+        "Prayer Support",
+        "Bore Wells",
+        "Blanket Outreach",
+        "Children Care",
+        "Bible Distribution",
+        "Sewing Training",
+        "Teaching",
+        "Healthcare",
+        "Media / Translation",
+        "Fundraising"
+      ]
+    },
+    "success": {
+      "title": "Thank you for your generosity.",
+      "text": "Your donation was completed successfully. PayPal has emailed your receipt, and we'll send a field update soon.",
+      "scripture": "“Each of you should give what you have decided in your heart to give, not reluctantly…” — 2 Corinthians 9:7",
+      "homeButton": "Return Home",
+      "projectsButton": "See Projects →"
+    },
+    "cancel": {
+      "title": "Donation was cancelled.",
+      "text": "No payment was processed. You can return whenever you're ready — your heart to give is already a blessing.",
+      "contactButton": "Talk to Us"
+    },
+    "footer": {
+      "description": "Hope to Millions Ministry serving churches & communities in need with clean water, Bibles, food, clothing and the Gospel.",
+      "trust": ["🔒 PayPal Secure", "✓ Since 1980s"],
+      "ministryTitle": "Ministry",
+      "serviceTimesTitle": "Service Times",
+      "findUsTitle": "Find Us",
+      "rights": "All Rights Reserved.",
+      "pillarsLine": "Love God • Connect Poor • Feed Hungry • Spread the Word"
+    }
   },
   "seo": {
     "siteTitle": "Dwell For Christ — Hope to Millions | South India Mission",

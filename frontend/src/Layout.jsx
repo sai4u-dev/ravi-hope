@@ -4,17 +4,6 @@ import { useContent } from './context/ContentContext.jsx';
 import { apiPost } from './api.js';
 import useReveal from './hooks/useReveal.js';
 
-const projectMenu = [
-  ['/projects', 'All Projects'],
-  ['/programs#bore-wells', 'Bore Wells'],
-  ['/programs#blankets', 'Blankets'],
-  ['/programs#children', 'Children'],
-  ['/programs#bibles', 'Bibles'],
-  ['/programs#sewing', 'Sewing Machines'],
-  ['/programs#church-work', 'Church Work'],
-  ['/programs#conference', 'Bible Conference'],
-];
-
 const navLinks = [
   ['/', 'Home', false],
   ['/about', 'About Us', false],
@@ -43,6 +32,13 @@ export default function Layout() {
   useEffect(() => {
     if (!window.location.hash) window.scrollTo({ top: 0, behavior: 'instant' in window ? 'instant' : 'auto' });
   }, [location.pathname]);
+
+  useEffect(() => {
+    const seo = data.seo || {};
+    if (seo.siteTitle) document.title = seo.siteTitle;
+    const meta = document.querySelector('meta[name="description"]');
+    if (meta && seo.description) meta.setAttribute('content', seo.description);
+  }, [data.seo]);
 
   useEffect(() => {
     document.documentElement.dataset.theme = theme;
@@ -90,24 +86,33 @@ export default function Layout() {
   }, [navOpen]);
 
   const org = data.org || {};
-  const pillars = data.pillars || ['Love God', 'Connect Poor', 'Feed Hungry', 'Spread the Word'];
+  const pf = data.pages?.footer || {};
+  const pillars = data.pillars || [];
   const serviceTimes = data.serviceTimes || [];
-  const bibleUrl = org.biblePdfUrl || "https://dn760103.eu.archive.org/0/items/NewRevisedStandardVersionBible/New%20Revised%20Standard%20Version%20Bible.pdf";
+  const bibleUrl = org.biblePdfUrl || '';
+  const projectMenu = [['/projects', 'All Projects'], ...(data.programs || []).filter(p => p.key).map(p => [`/programs#${p.key}`, p.title || p.key])];
+  const trust = (pf.trust || []).filter(Boolean);
 
   return <>
     <div className="loader hidden" aria-label="Loading"><span /></div>
     <a className="skip-link" href="#main">Skip to content</a>
-    <div className="top-mission-bar">
-      <div className="container top-mission-inner">
-        <span className="top-mission-tag">✦ {org.tagline || 'Preaching the gospel where Christ is not known...'}</span>
-        <span className="top-mission-contact">📞 {org.phone} &nbsp;•&nbsp; ✉️ {org.email}</span>
+    {(org.tagline || org.phone || org.email) && (
+      <div className="top-mission-bar">
+        <div className="container top-mission-inner">
+          {org.tagline && <span className="top-mission-tag">✦ {org.tagline}</span>}
+          {(org.phone || org.email) && (
+            <span className="top-mission-contact">
+              {org.phone && <>📞 {org.phone}</>} {org.phone && org.email && <>&nbsp;•&nbsp;</>} {org.email && <>✉️ {org.email}</>}
+            </span>
+          )}
+        </div>
       </div>
-    </div>
+    )}
     <header className={`navbar ${scrolled ? 'scrolled' : ''}`} role="banner" ref={navRef}>
       <div className="container nav-inner">
-        <Link className="logo" to="/" aria-label="Dwell For Christ home" onClick={() => setNavOpen(false)}>
+        <Link className="logo" to="/" aria-label={`${org.name || 'Home'} home`} onClick={() => setNavOpen(false)}>
           <span className="logo-mark">✦</span>
-          <span className="logo-text"><strong>{org.logoText || org.name || 'Dwell For Christ'}</strong><small>Hope to Millions • South India</small></span>
+          <span className="logo-text"><strong>{org.logoText || org.name}</strong>{org.shortTagline && <small>{org.shortTagline}</small>}</span>
         </Link>
         <nav className={`nav-links ${navOpen ? 'open' : ''}`} id="primaryNav" aria-label="Primary navigation">
           {navLinks.map(([href, label, hasDrop]) => hasDrop ? (
@@ -134,11 +139,11 @@ export default function Layout() {
           {/* Mobile-only extras */}
           <div className="nav-mobile-extras">
             <Link to="/volunteer" onClick={() => setNavOpen(false)}>🤝 Serve as Volunteer</Link>
-            <button type="button" onClick={() => { setNavOpen(false); setBibleOpen(true); }}>📖 Read Bible PDF</button>
+            {bibleUrl && <button type="button" onClick={() => { setNavOpen(false); setBibleOpen(true); }}>📖 Read Bible PDF</button>}
           </div>
         </nav>
         <div className="nav-actions">
-          <button type="button" className="icon-btn bible-btn" onClick={() => setBibleOpen(true)} title="Read Bible PDF" aria-label="Read Bible PDF">📖</button>
+          {bibleUrl && <button type="button" className="icon-btn bible-btn" onClick={() => setBibleOpen(true)} title="Read Bible PDF" aria-label="Read Bible PDF">📖</button>}
           <button className="icon-btn" onClick={() => setTheme(theme === 'dark' ? 'light' : 'dark')} aria-label="Toggle dark or light mode" title="Toggle theme">{theme === 'dark' ? '☀︎' : '☾'}</button>
           <Link className="btn btn-primary btn-donate" to="/donate">Donate</Link>
           <button className="menu-btn" onClick={() => setNavOpen(!navOpen)} aria-controls="primaryNav" aria-expanded={navOpen} aria-label={navOpen ? 'Close menu' : 'Open menu'}>{navOpen ? '✕' : '☰'}</button>
@@ -148,24 +153,27 @@ export default function Layout() {
       {navOpen && <div className="nav-backdrop" onClick={() => setNavOpen(false)} aria-hidden="true" />}
     </header>
     <main id="main"><Outlet /></main>
-    <div className="pillars-strip">
-      <div className="container pillars-inner">
-        {pillars.map((p, i) => <span key={i}>❤ {p}</span>)}
+    {pillars.length > 0 && (
+      <div className="pillars-strip">
+        <div className="container pillars-inner">
+          {pillars.map((p, i) => <span key={i}>❤ {p}</span>)}
+        </div>
       </div>
-    </div>
+    )}
     <footer className="footer">
       <div className="container grid grid-4">
         <div>
           <Link className="logo" to="/"><span className="logo-mark">✦</span><span>{org.name}</span></Link>
-          <p style={{ marginTop: 8, fontStyle: 'italic' }}>"{org.tagline}"</p>
-          <p>Hope to Millions Ministry serving churches & communities in need with clean water, Bibles, food, clothing and the Gospel.</p>
-          <div className="trust-strip">
-            <span>🔒 PayPal Secure</span>
-            <span>✓ Since 1980s</span>
-          </div>
+          {org.tagline && <p style={{ marginTop: 8, fontStyle: 'italic' }}>"{org.tagline}"</p>}
+          {pf.description && <p>{pf.description}</p>}
+          {trust.length > 0 && (
+            <div className="trust-strip">
+              {trust.map((t, i) => <span key={i}>{t}</span>)}
+            </div>
+          )}
         </div>
         <div>
-          <h3>Ministry</h3>
+          {pf.ministryTitle && <h3>{pf.ministryTitle}</h3>}
           <p>
             <Link to="/about">About Us</Link><br />
             <Link to="/vision">Our Vision</Link><br />
@@ -176,31 +184,33 @@ export default function Layout() {
           </p>
         </div>
         <div>
-          <h3>Service Times</h3>
+          {pf.serviceTimesTitle && <h3>{pf.serviceTimesTitle}</h3>}
           {serviceTimes.map((s, i) => <p key={i} style={{ marginBottom: 8 }}><strong>{s.day}</strong><br />{(s.items || []).map((t, j) => <span key={j}>{t}<br /></span>)}</p>)}
           <p><Link to="/volunteer">Volunteer →</Link></p>
         </div>
         <div>
-          <h3>Find Us</h3>
-          <p>📞 Call us:<br />{org.phone}<br />{org.phone2}</p>
-          <p>✉️ Email:<br />{org.email}<br />{org.email2}</p>
-          <p>📍 Find us:<br />{org.address}</p>
+          {pf.findUsTitle && <h3>{pf.findUsTitle}</h3>}
+          {(org.phone || org.phone2) && <p>📞 Call us:<br />{org.phone}{org.phone && org.phone2 && <br />}{org.phone2}</p>}
+          {(org.email || org.email2) && <p>✉️ Email:<br />{org.email}{org.email && org.email2 && <br />}{org.email2}</p>}
+          {org.address && <p>📍 Find us:<br />{org.address}</p>}
           <p><Link to="/contact">Contact →</Link> · <Link to="/admin/login">Admin</Link></p>
         </div>
       </div>
       <div className="container footer-bottom">
-        <span>© {new Date().getFullYear()} {org.name} — Dwell For Christ. All Rights Reserved.</span>
-        <span>Love God • Connect Poor • Feed Hungry • Spread the Word</span>
+        <span>© {new Date().getFullYear()} {org.name}{pf.rights ? ` — ${pf.rights}` : ''}</span>
+        {pf.pillarsLine && <span>{pf.pillarsLine}</span>}
       </div>
     </footer>
     {showTop && <button className="back-top" onClick={() => scrollTo({ top: 0, behavior: 'smooth' })} aria-label="Back to top">↑</button>}
-    <a className="whatsapp" href={`https://wa.me/${org.whatsapp}`} target="_blank" rel="noopener" aria-label="Contact on WhatsApp">💬 WhatsApp</a>
-    <div className={`bible-modal ${bibleOpen ? 'open' : ''}`} onClick={(e) => e.target.classList.contains('bible-modal') && setBibleOpen(false)} role="dialog" aria-modal="true" aria-labelledby="bibleTitle">
-      <div className="bible-box">
-        <div className="modal-head"><div><h3 id="bibleTitle">Read the Holy Bible</h3><p className="small-note">Scroll, search, and download — hosted via admin PDF link.</p></div><button className="icon-btn" onClick={() => setBibleOpen(false)} aria-label="Close Bible PDF">✕</button></div>
-        <iframe src={bibleUrl} title="Bible PDF preview" />
-        <p className="small-note"><a href={bibleUrl} target="_blank" rel="noopener">Open PDF in new tab</a> • Replace anytime from Admin → Content → Org.</p>
+    {org.whatsapp && <a className="whatsapp" href={`https://wa.me/${org.whatsapp}`} target="_blank" rel="noopener" aria-label="Contact on WhatsApp">💬 WhatsApp</a>}
+    {bibleUrl && (
+      <div className={`bible-modal ${bibleOpen ? 'open' : ''}`} onClick={(e) => e.target.classList.contains('bible-modal') && setBibleOpen(false)} role="dialog" aria-modal="true" aria-labelledby="bibleTitle">
+        <div className="bible-box">
+          <div className="modal-head"><div><h3 id="bibleTitle">Read the Holy Bible</h3><p className="small-note">Scroll, search, and download — hosted via admin PDF link.</p></div><button className="icon-btn" onClick={() => setBibleOpen(false)} aria-label="Close Bible PDF">✕</button></div>
+          <iframe src={bibleUrl} title="Bible PDF preview" />
+          <p className="small-note"><a href={bibleUrl} target="_blank" rel="noopener">Open PDF in new tab</a> • Replace anytime from Admin → Content → Org.</p>
+        </div>
       </div>
-    </div>
+    )}
   </>;
 }

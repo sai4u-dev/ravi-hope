@@ -1,8 +1,7 @@
 import { createContext, useCallback, useContext, useEffect, useState } from 'react';
-import { HOPEBRIDGE_DATA as fallback } from '../data.js';
 
 const API_URL = import.meta.env.VITE_API_URL || "http://localhost:5000";
-const CACHE_KEY = 'site_content_cache_v1';
+const CACHE_KEY = 'site_content_cache_v2';
 
 function readCache() {
   try {
@@ -10,17 +9,17 @@ function readCache() {
     if (!raw) return null;
     const parsed = JSON.parse(raw);
     return parsed && parsed.data ? parsed.data : null;
-  } catch { return null; }
+  } catch { return {}; }
 }
 
 function writeCache(data) {
   try { localStorage.setItem(CACHE_KEY, JSON.stringify({ data, ts: Date.now() })); } catch {}
 }
 
-const ContentContext = createContext({ data: fallback, loading: true, refresh: ()=>{}, apiUrl: API_URL });
+const ContentContext = createContext({ data: {}, loading: true, refresh: ()=>{}, apiUrl: API_URL });
 
 export function ContentProvider({ children }) {
-  const [data, setData] = useState(() => readCache() || fallback);
+  const [data, setData] = useState(() => readCache() || {});
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState(null);
 
@@ -33,7 +32,7 @@ export function ContentProvider({ children }) {
       if (j.data) { setData(j.data); writeCache(j.data); }
       setError(null);
     } catch (e) {
-      console.warn('[content] using fallback', e.message);
+      console.warn('[content] failed to load from server', e.message);
       setError(e.message);
     } finally { setLoading(false); }
   }, []);
@@ -46,4 +45,3 @@ export function ContentProvider({ children }) {
 }
 
 export function useContent() { return useContext(ContentContext); }
-export { fallback as defaultData };

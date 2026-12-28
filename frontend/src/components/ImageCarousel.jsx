@@ -1,12 +1,5 @@
 import { useEffect, useRef, useState } from "react";
-
-const FALLBACK =
-  "https://images.unsplash.com/photo-1488521787991-ed7bbaae773c?auto=format&fit=crop&w=800&q=70";
-
-function onImgError(e) {
-  e.currentTarget.onerror = null;
-  e.currentTarget.src = FALLBACK;
-}
+import { hideBroken } from "../utils/img.js";
 
 export default function ImageCarousel({
   images = [],
@@ -16,6 +9,7 @@ export default function ImageCarousel({
   const slides = images.filter(Boolean);
   const count = slides.length;
   const [index, setIndex] = useState(0);
+  const [failed, setFailed] = useState({});
   const touchX = useRef(null);
 
   const go = (n) => {
@@ -35,6 +29,8 @@ export default function ImageCarousel({
 
   if (!count) return null;
 
+  const visibleThumbs = slides.map((src, i) => ({ src, i })).filter(({ src }) => !failed[src]);
+
   return (
     <div className="carousel-wrap" aria-roledescription="carousel" aria-label={alt}>
       <div className="carousel">
@@ -44,21 +40,26 @@ export default function ImageCarousel({
         >
           {slides.map((src, i) => (
             <div className="carousel-slide" key={i} aria-hidden={i !== index}>
-              <img
-                src={src}
-                onError={onImgError}
-                alt={`${alt} ${i + 1}`}
-                loading={i === 0 ? "eager" : "lazy"}
-                onTouchStart={(e) => {
-                  touchX.current = e.touches[0].clientX;
-                }}
-                onTouchEnd={(e) => {
-                  if (touchX.current === null) return;
-                  const diff = e.changedTouches[0].clientX - touchX.current;
-                  if (Math.abs(diff) > 40) go(index + (diff < 0 ? 1 : -1));
-                  touchX.current = null;
-                }}
-              />
+              {!failed[src] && (
+                <img
+                  src={src}
+                  onError={(e) => {
+                    hideBroken(e);
+                    setFailed((f) => ({ ...f, [src]: true }));
+                  }}
+                  alt={`${alt} ${i + 1}`}
+                  loading={i === 0 ? "eager" : "lazy"}
+                  onTouchStart={(e) => {
+                    touchX.current = e.touches[0].clientX;
+                  }}
+                  onTouchEnd={(e) => {
+                    if (touchX.current === null) return;
+                    const diff = e.changedTouches[0].clientX - touchX.current;
+                    if (Math.abs(diff) > 40) go(index + (diff < 0 ? 1 : -1));
+                    touchX.current = null;
+                  }}
+                />
+              )}
             </div>
           ))}
         </div>
@@ -97,24 +98,29 @@ export default function ImageCarousel({
         )}
       </div>
 
-      <div className="carousel-thumbs">
-        {slides.map((src, i) => (
-          <button
-            type="button"
-            key={i}
-            className={i === index ? "active" : ""}
-            onClick={() => go(i)}
-            aria-label={`Show image ${i + 1}`}
-          >
-            <img
-              src={src}
-              onError={onImgError}
-              alt={`${alt} thumbnail ${i + 1}`}
-              loading="lazy"
-            />
-          </button>
-        ))}
-      </div>
+      {visibleThumbs.length > 0 && (
+        <div className="carousel-thumbs">
+          {visibleThumbs.map(({ src, i }) => (
+            <button
+              type="button"
+              key={i}
+              className={i === index ? "active" : ""}
+              onClick={() => go(i)}
+              aria-label={`Show image ${i + 1}`}
+            >
+              <img
+                src={src}
+                onError={(e) => {
+                  hideBroken(e);
+                  setFailed((f) => ({ ...f, [src]: true }));
+                }}
+                alt={`${alt} thumbnail ${i + 1}`}
+                loading="lazy"
+              />
+            </button>
+          ))}
+        </div>
+      )}
     </div>
   );
 }

@@ -1,6 +1,6 @@
 import { useEffect, useMemo, useRef, useState } from 'react';
 import { useSearchParams } from 'react-router-dom';
-import { apiGet, apiPost, API_URL } from '../api.js';
+import { apiGet, apiPost } from '../api.js';
 import { useContent } from '../context/ContentContext.jsx';
 import useReveal from '../hooks/useReveal.js';
 
@@ -26,10 +26,9 @@ function usePayPal(clientId, vault=false){
 export default function Donate(){
   const { data } = useContent();
   const org=data.org||{};
-  const donateInfo=data.donateInfo||{};
+  const di=data.donateInfo||{};
   const [searchParams]=useSearchParams();
-  const initialPurpose = searchParams.get('purpose') || 'General Fund';
-  const [form,setForm]=useState({ donorName:'', countryCode:'+91', donorPhone:'', donorEmail:'', amount:'25', frequency:'one-time', purpose: initialPurpose });
+  const [form,setForm]=useState({ donorName:'', countryCode:'+91', donorPhone:'', donorEmail:'', amount:'', frequency:'one-time', purpose: searchParams.get('purpose') || '' });
   const formRef=useRef(form);
   formRef.current=form;
   useReveal([form.frequency]);
@@ -38,13 +37,28 @@ export default function Donate(){
     const p=searchParams.get('purpose');
     if(p && p!==formRef.current.purpose) setForm(prev=>({...prev,purpose:p}));
   },[searchParams]);
-  const [activeAmount,setActiveAmount]=useState('25');
+  const [activeAmount,setActiveAmount]=useState('');
   const [message,setMessage]=useState('');
   const [msgType,setMsgType]=useState('info'); // info, success, error
   const [paypalConfig,setPaypalConfig]=useState(null);
   const donationRef=useRef(null);
   const [paypalError,setPaypalError]=useState('');
   const [loading,setLoading]=useState(false);
+
+  const presetAmounts=useMemo(()=> (di.amounts||[]).map(String).filter(Boolean), [di.amounts]);
+  const purposes=useMemo(()=> (di.purposes||[]).filter(Boolean), [di.purposes]);
+
+  // Defaults for amount/purpose come from the DB content once loaded
+  useEffect(()=>{
+    if(!formRef.current.purpose && purposes.length){
+      setForm(prev=> prev.purpose ? prev : {...prev, purpose: purposes[0]});
+    }
+    if(!formRef.current.amount && presetAmounts.length){
+      const def=presetAmounts[1] || presetAmounts[0];
+      setForm(prev=> prev.amount ? prev : {...prev, amount: def});
+      setActiveAmount(def);
+    }
+  },[purposes, presetAmounts]);
 
   const isValid = useMemo(()=> form.donorName.trim().length>=2 && /\S+@\S+\.\S+/.test(form.donorEmail) && form.donorPhone.trim().length>=6 && Number(form.amount)>=1, [form]);
   const update=(k,v)=> setForm(prev=>({...prev,[k]:v}));
@@ -157,28 +171,31 @@ export default function Donate(){
     finally{ setLoading(false); }
   };
 
+  const tiers = (di.tiers || []).filter(t => t && (t.amount || t.label));
+  const steps = (di.steps || []).filter(Boolean);
+  const monthlyAmount = presetAmounts[1] || presetAmounts[0] || '';
+
   return <>
     <section className="section" style={{paddingTop:28,paddingBottom:18}}><div className="container">
-      <p className="eyebrow">Secure • PayPal Protected</p>
+      {di.eyebrow && <p className="eyebrow">{di.eyebrow}</p>}
       <div className="grid grid-2" style={{gap:16,alignItems:'start'}}>
         <div>
-          <h1 style={{margin:'6px 0 8px',fontSize:'clamp(1.6rem,3vw,2.4rem)'}}>{donateInfo.title || 'Make a Donation'}</h1>
-          <p className="small-note" style={{margin:0}}>{donateInfo.text || 'Your gift supports clean water, Bibles, food, children, and church work across Andhra Pradesh.'}</p>
+          {di.title && <h1 style={{margin:'6px 0 8px',fontSize:'clamp(1.6rem,3vw,2.4rem)'}}>{di.title}</h1>}
+          {di.text && <p className="small-note" style={{margin:0}}>{di.text}</p>}
         </div>
-        <div className="card" style={{padding:12}}>
-          <div style={{display:'grid',gridTemplateColumns:'repeat(2,minmax(0,1fr))',gap:6,fontSize:'.82rem'}}>
-            <div style={{padding:'7px 8px',background:'var(--surface-2)',border:'1px solid var(--border)'}}><strong>$10</strong> Telugu Bible</div>
-            <div style={{padding:'7px 8px',background:'var(--surface-2)',border:'1px solid var(--border)'}}><strong>$25</strong> Blanket kit</div>
-            <div style={{padding:'7px 8px',background:'var(--surface-2)',border:'1px solid var(--border)'}}><strong>$50</strong> Sewing share</div>
-            <div style={{padding:'7px 8px',background:'#fff6dc',border:'1px solid var(--gold-border)'}}><strong>$100</strong> Bore well share</div>
+        {tiers.length > 0 && (
+          <div className="card" style={{padding:12}}>
+            <div style={{display:'grid',gridTemplateColumns:'repeat(2,minmax(0,1fr))',gap:6,fontSize:'.82rem'}}>
+              {tiers.map((t,i)=> <div key={i} style={{padding:'7px 8px',background:'var(--surface-2)',border:'1px solid var(--border)'}}><strong>{t.amount}</strong> {t.label}</div>)}
+            </div>
           </div>
-        </div>
+        )}
       </div>
     </div></section>
 
     <section className="section" style={{paddingTop:0}}><div className="container grid grid-2" style={{gap:14,alignItems:'start'}}>
       <form className="card form" aria-label="Donation form" onSubmit={handleTestDonation} style={{gap:8,padding:14}}>
-        <h2 style={{margin:0,fontSize:'1.2rem'}}>Donate</h2>
+        {di.formTitle && <h2 style={{margin:0,fontSize:'1.2rem'}}>{di.formTitle}</h2>}
 
         <div className="grid grid-2" style={{gap:8}}>
           <div><label htmlFor="donorName" style={{fontWeight:700,fontSize:'.82rem'}}>Full Name *</label><input id="donorName" className="input" type="text" placeholder="Your name" required value={form.donorName} onChange={e=>update('donorName',e.target.value)} /></div>
@@ -194,14 +211,15 @@ export default function Donate(){
           <div>
             <label style={{fontWeight:700,fontSize:'.82rem'}}>Amount (USD) *</label>
             <div className="donation-amounts" style={{gap:6,marginBottom:6}}>
-              {['10','25','50','100','custom'].map(v=> <button key={v} type="button" className={`amount-btn ${activeAmount===v?'active':''}`} onClick={()=>amountClick(v)} style={{padding:'6px 8px',fontSize:'.8rem'}}>{v==='custom'?'Custom':`$${v}`}</button>)}
+              {presetAmounts.map(v=> <button key={v} type="button" className={`amount-btn ${activeAmount===v?'active':''}`} onClick={()=>amountClick(v)} style={{padding:'6px 8px',fontSize:'.8rem'}}>{`$${v}`}</button>)}
+              <button type="button" className={`amount-btn ${activeAmount==='custom'?'active':''}`} onClick={()=>amountClick('custom')} style={{padding:'6px 8px',fontSize:'.8rem'}}>Custom</button>
             </div>
-            <input id="donationAmount" className="input" type="number" min="1" step="1" value={form.amount} aria-label="Donation amount in USD" placeholder="Amount" onChange={e=>update('amount',e.target.value)} />
+            <input id="donationAmount" className="input" type="number" min="1" step="1" value={form.amount} aria-label="Donation amount in USD" placeholder="Amount" onChange={e=>{update('amount',e.target.value); setActiveAmount(presetAmounts.includes(e.target.value)?e.target.value:'');}} />
           </div>
           <div>
             <label htmlFor="donationPurpose" style={{fontWeight:700,fontSize:'.82rem'}}>Purpose</label>
             <select id="donationPurpose" className="input" value={form.purpose} onChange={e=>update('purpose',e.target.value)}>
-              <option>General Fund</option><option>Bore Wells — Clean Water</option><option>Blankets & Winter Relief</option><option>Children & Orphan Care</option><option>Telugu Bibles</option><option>Sewing Machines for Widows</option><option>Church Planting & Village Work</option><option>Pastors Bible Conference</option>
+              {purposes.map((p,i)=> <option key={i}>{p}</option>)}
             </select>
             <label style={{fontWeight:700,fontSize:'.82rem',marginTop:8,display:'block'}}>Frequency</label>
             <div className="frequency-options" style={{gap:6}}>
@@ -210,40 +228,50 @@ export default function Donate(){
           </div>
         </div>
 
-        {isRecurring && <p className="small-note" style={{margin:0,background:'#fff6dc',padding:'6px 8px',border:'1px solid var(--gold-border)'}}>Recurring gifts use PayPal Subscriptions.</p>}
+        {isRecurring && di.recurringNote && <p className="small-note" style={{margin:0,background:'#fff6dc',padding:'6px 8px',border:'1px solid var(--gold-border)'}}>{di.recurringNote}</p>}
 
         <div style={{marginTop:2}}>
           <div style={{display:'flex',justifyContent:'space-between',gap:8,alignItems:'center',marginBottom:6}}>
-            <p style={{fontWeight:700,margin:0,fontSize:'.9rem'}}>PayPal Checkout</p>
-            <span className="small-note">🔒 Secure</span>
+            {di.paypalHeading && <p style={{fontWeight:700,margin:0,fontSize:'.9rem'}}>{di.paypalHeading}</p>}
+            {di.secureLabel && <span className="small-note">{di.secureLabel}</span>}
           </div>
-          {!isValid && <p className="small-note" style={{margin:'0 0 6px',padding:'6px 8px',background:'#fff4d6',border:'1px solid #ecd9a6'}}>Complete required fields to enable PayPal.</p>}
+          {!isValid && di.invalidNote && <p className="small-note" style={{margin:'0 0 6px',padding:'6px 8px',background:'#fff4d6',border:'1px solid #ecd9a6'}}>{di.invalidNote}</p>}
           {paypalLoadError && <p className="small-note" style={{margin:'0 0 6px',padding:'6px 8px',background:'#ffe8e8',border:'1px solid #f0b0b0',color:'#8a1a1a'}}>{paypalLoadError}</p>}
           {paypalError && <p className="small-note" style={{margin:'0 0 6px',padding:'6px 8px',background:'#ffe8e8',border:'1px solid #f0b0b0',color:'#8a1a1a'}}>{paypalError}</p>}
           <div id="paypal-button-container" style={{minHeight:45,opacity:isValid?1:.55,pointerEvents:isValid?'auto':'none'}} />
           {message && <div style={{padding:'8px 10px', background:msgType==='success'?'#e6f7ea':msgType==='error'?'#ffe8e8':'#eef7ef', border:'1px solid '+(msgType==='success'?'#c4e9cc':msgType==='error'?'#f0b0b0':'var(--border)'), fontSize:'.84rem', marginTop:6}}>{message}</div>}
         </div>
 
-        <details>
-          <summary className="small-note" style={{cursor:'pointer'}}>Save without PayPal (demo)</summary>
-          <button className="btn" type="submit" disabled={loading} style={{marginTop:6,width:'100%'}}>{loading?'Saving…':'Save Donation Record'}</button>
-        </details>
+        {di.demoSummary && (
+          <details>
+            <summary className="small-note" style={{cursor:'pointer'}}>{di.demoSummary}</summary>
+            {di.demoButton && <button className="btn" type="submit" disabled={loading} style={{marginTop:6,width:'100%'}}>{loading ? (di.savingButton || '…') : di.demoButton}</button>}
+          </details>
+        )}
       </form>
 
       <div style={{display:'grid',gap:10}}>
-        <div className="card" style={{padding:14}}>
-          <h3 style={{margin:'0 0 6px',fontSize:'1rem'}}>What happens next</h3>
-          <div className="small-note" style={{lineHeight:1.7}}>1. Pay securely via PayPal<br/>2. Payment captured instantly<br/>3. Receipt emailed to you</div>
-        </div>
-        <div className="card" style={{padding:14,background:'var(--green)',color:'#fff',borderColor:'var(--green)'}}>
-          <h3 style={{color:'#fff',margin:'0 0 6px',fontSize:'1rem'}}>Monthly Gift</h3>
-          <p className="small-note" style={{color:'rgba(255,255,255,.92)',margin:'0 0 8px'}}>$25/month supports ongoing care and ministry.</p>
-          <button className="btn" type="button" style={{background:'#fff',color:'var(--green)',borderColor:'#fff'}} onClick={()=>{update('frequency','monthly'); update('amount','25'); setActiveAmount('25'); window.scrollTo({top:0,behavior:'smooth'});}}>Choose $25 Monthly</button>
-        </div>
-        <div className="admin-card" style={{padding:12}}>
-          <strong style={{fontSize:'.84rem'}}>Need help?</strong>
-          <p className="small-note" style={{margin:'4px 0 0'}}>{org.email || 'dwellforchrist@gmail.com'} · {org.phone || '+91 9182580729'}</p>
-        </div>
+        {(di.stepsTitle || steps.length > 0) && (
+          <div className="card" style={{padding:14}}>
+            {di.stepsTitle && <h3 style={{margin:'0 0 6px',fontSize:'1rem'}}>{di.stepsTitle}</h3>}
+            <div className="small-note" style={{lineHeight:1.7}}>
+              {steps.map((s,i)=> <div key={i}>{i+1}. {s}</div>)}
+            </div>
+          </div>
+        )}
+        {(di.monthlyTitle || di.monthlyText || di.monthlyButton) && (
+          <div className="card" style={{padding:14,background:'var(--green)',color:'#fff',borderColor:'var(--green)'}}>
+            {di.monthlyTitle && <h3 style={{color:'#fff',margin:'0 0 6px',fontSize:'1rem'}}>{di.monthlyTitle}</h3>}
+            {di.monthlyText && <p className="small-note" style={{color:'rgba(255,255,255,.92)',margin:'0 0 8px'}}>{di.monthlyText}</p>}
+            {di.monthlyButton && <button className="btn" type="button" style={{background:'#fff',color:'var(--green)',borderColor:'#fff'}} onClick={()=>{update('frequency','monthly'); update('amount',monthlyAmount); setActiveAmount(monthlyAmount); window.scrollTo({top:0,behavior:'smooth'});}}>{di.monthlyButton}</button>}
+          </div>
+        )}
+        {(di.helpTitle || org.email || org.phone) && (
+          <div className="admin-card" style={{padding:12}}>
+            {di.helpTitle && <strong style={{fontSize:'.84rem'}}>{di.helpTitle}</strong>}
+            <p className="small-note" style={{margin:'4px 0 0'}}>{[org.email, org.phone].filter(Boolean).join(' · ')}</p>
+          </div>
+        )}
       </div>
     </div></section>
   </>;

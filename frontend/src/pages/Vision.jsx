@@ -5,36 +5,43 @@ import useReveal from '../hooks/useReveal.js';
 export default function Vision() {
   const { data } = useContent();
   const v = data.vision || {};
+  const pv = data.pages?.vision || {};
   const paras = v.paragraphs || [];
   useReveal([data]);
   return <>
     <section className="hero"><div className="container">
-      <p className="eyebrow">Our Vision — What We Do</p>
-      <h1>{v.title || 'What We Do'}</h1>
-      <p className="lead">{v.intro || 'Sharing the Gospel and serving the poor across South India.'}</p>
-      <div style={{ marginTop: 10 }}>
-        {(v.verses || []).map((vs, i) => <span key={i} className="verse-chip">{vs}</span>)}
-      </div>
+      {pv.eyebrow && <p className="eyebrow">{pv.eyebrow}</p>}
+      {v.title && <h1>{v.title}</h1>}
+      {v.intro && <p className="lead">{v.intro}</p>}
+      {(v.verses || []).length > 0 && (
+        <div style={{ marginTop: 10 }}>
+          {(v.verses || []).map((vs, i) => <span key={i} className="verse-chip">{vs}</span>)}
+        </div>
+      )}
     </div></section>
     <section className="section"><div className="container grid grid-2">
       <div className="card reveal" style={{ alignSelf: 'start' }}>
-        <h2>The Call</h2>
-        {paras.length ? paras.slice(0, 3).map((p, i) => <p key={i}>{p}</p>) : <p className="small-note">Vision text loading…</p>}
-        <div className="scripture-box">“Our love stems from the fact that God loved us first.” — 1 John 4:19</div>
+        {pv.callTitle && <h2>{pv.callTitle}</h2>}
+        {paras.length ? paras.slice(0, 3).map((p, i) => <p key={i}>{p}</p>) : (pv.empty ? <p className="small-note">{pv.empty}</p> : null)}
+        {pv.callScripture && <div className="scripture-box">{pv.callScripture}</div>}
       </div>
       <div style={{ display: 'grid', gap: 14, alignContent: 'start' }}>
         <div className="card reveal">
-          <h2>Serving the Least</h2>
-          {paras.length > 3 ? paras.slice(3).map((p, i) => <p key={i}>{p}</p>) : <p className="small-note">More vision details loading…</p>}
-          <div className="scripture-box" style={{ marginTop: 8 }}>“Whatever you did for the least... you did for me.” — Matthew 25:40</div>
+          {pv.leastTitle && <h2>{pv.leastTitle}</h2>}
+          {paras.length > 3 ? paras.slice(3).map((p, i) => <p key={i}>{p}</p>) : (paras.length <= 3 && pv.empty ? <p className="small-note">{pv.empty}</p> : null)}
+          {pv.leastScripture && <div className="scripture-box" style={{ marginTop: 8 }}>{pv.leastScripture}</div>}
         </div>
-        <div className="card reveal" style={{ background: 'var(--green)', color: '#fff', borderColor: 'var(--green)' }}>
-          <h3 style={{ color: '#fff' }}>{v.invitationTitle || 'An Invitation'}</h3>
-          <p style={{ opacity: .93 }}>{v.invitationText || 'Join us in prayer and giving.'}</p>
-          <div style={{ display: 'flex', gap: 8, marginTop: 10, flexWrap: 'wrap' }}>
-            <Link className="btn" style={{ background: 'transparent', color: '#fff', borderColor: '#fff' }} to="/contact">Email Us</Link>
+        {(v.invitationTitle || v.invitationText || pv.inviteButton) && (
+          <div className="card reveal" style={{ background: 'var(--green)', color: '#fff', borderColor: 'var(--green)' }}>
+            {v.invitationTitle && <h3 style={{ color: '#fff' }}>{v.invitationTitle}</h3>}
+            {v.invitationText && <p style={{ opacity: .93 }}>{v.invitationText}</p>}
+            {pv.inviteButton && (
+              <div style={{ display: 'flex', gap: 8, marginTop: 10, flexWrap: 'wrap' }}>
+                <Link className="btn" style={{ background: 'transparent', color: '#fff', borderColor: '#fff' }} to="/contact">{pv.inviteButton}</Link>
+              </div>
+            )}
           </div>
-        </div>
+        )}
       </div>
     </div></section>
   </>;

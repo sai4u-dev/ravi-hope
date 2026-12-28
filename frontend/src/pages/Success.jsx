@@ -1,15 +1,19 @@
 import { Link } from 'react-router-dom';
+import { useContent } from '../context/ContentContext.jsx';
+
 export default function Success(){
+  const { data } = useContent();
+  const ps = data.pages?.success || {};
   return <section className="hero"><div className="container" style={{maxWidth:720}}>
     <div className="card" style={{textAlign:'center',padding:28}}>
       <div style={{width:56,height:56,borderRadius:'50%',background:'var(--green)',color:'#fff',display:'grid',placeItems:'center',margin:'0 auto 14px',fontSize:'1.5rem'}}>✓</div>
-      <h1>Thank you for your generosity.</h1>
-      <p className="lead" style={{margin:'10px auto'}}>Your donation was completed successfully. PayPal has emailed your receipt, and we’ll send a field update soon.</p>
+      {ps.title && <h1>{ps.title}</h1>}
+      {ps.text && <p className="lead" style={{margin:'10px auto'}}>{ps.text}</p>}
       <div style={{display:'flex',gap:10,justifyContent:'center',marginTop:14,flexWrap:'wrap'}}>
-        <Link className="btn btn-primary" to="/">Return Home</Link>
-        <Link className="btn btn-soft" to="/projects">See Projects →</Link>
+        {ps.homeButton && <Link className="btn btn-primary" to="/">{ps.homeButton}</Link>}
+        {ps.projectsButton && <Link className="btn btn-soft" to="/projects">{ps.projectsButton}</Link>}
       </div>
-      <p className="small-note" style={{marginTop:14}}>“Each of you should give what you have decided in your heart to give, not reluctantly…” — 2 Corinthians 9:7</p>
+      {ps.scripture && <p className="small-note" style={{marginTop:14}}>{ps.scripture}</p>}
     </div>
   </div></section>;
 }

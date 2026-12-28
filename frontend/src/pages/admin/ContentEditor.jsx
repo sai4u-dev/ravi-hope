@@ -1,11 +1,9 @@
 import { useEffect, useState } from 'react';
 import { apiGet, apiPut, apiUpload, API_URL } from '../../api.js';
-import { defaultData } from '../../context/ContentContext.jsx';
 
-const TABS=['Org','Hero','Impact','Programs','Projects','Beliefs','Vision','Gallery','Testimonials','News','About','FAQs','More'];
+const TABS=['Org','Hero','Impact','Programs','Projects','Beliefs','Vision','Gallery','Testimonials','News','About','FAQs','Pages','More'];
 
-const FALLBACK_IMG='https://images.unsplash.com/photo-1488521787991-ed7bbaae773c?auto=format&fit=crop&w=500&q=70';
-const hideBrokenImg=(e)=>{ e.currentTarget.onerror=null; e.currentTarget.src=FALLBACK_IMG; };
+const hideBrokenImg=(e)=>{ e.currentTarget.onerror=null; e.currentTarget.style.display='none'; };
 
 export default function ContentEditor(){
   const [data,setData]=useState(null);
@@ -58,9 +56,6 @@ export default function ContentEditor(){
       </div>
       <div className="admin-topbar-actions">
         <button className="btn" onClick={load} disabled={loading}>Reload</button>
-        <button className="btn" onClick={()=>{
-          if(confirm('Load the built-in default content into the editor? Nothing is saved until you click Publish.')) setData(JSON.parse(JSON.stringify(defaultData)));
-        }}>Load Defaults</button>
         <button className="btn btn-primary" disabled={saving} onClick={save}>{saving?'Publishing…':'Publish Changes'}</button>
       </div>
     </div>
@@ -83,6 +78,7 @@ export default function ContentEditor(){
       {tab==='News' && <NewsTab data={data} setData={setData} />}
       {tab==='About' && <AboutTab data={data} setData={setData} />}
       {tab==='FAQs' && <FaqsTab data={data} setData={setData} />}
+      {tab==='Pages' && <PagesTab data={data} setData={setData} />}
       {tab==='More' && <MoreTab data={data} setData={setData} />}
     </div>
 
@@ -185,7 +181,7 @@ function HeroTab({data,setData,uploadImage}){
           <button className="btn" onClick={()=>{const arr=[...(h.images||[])]; arr.splice(i,1); upd('images',arr);}}>Remove</button>
         </div>)}
       </div>
-      <button className="btn btn-soft" style={{marginTop:10}} onClick={()=>upd('images',[...(h.images||[]),'https://images.unsplash.com/photo-1469571486292-0ba58a3f068b?auto=format&fit=crop&w=500&q=70'])}>+ Add Image</button>
+      <button className="btn btn-soft" style={{marginTop:10}} onClick={()=>upd('images',[...(h.images||[]),''])}>+ Add Image</button>
     </div>
   </div>;
 }
@@ -254,7 +250,7 @@ function ProgramsTab({data,setData,uploadImage}){
       <ImageField value={p.image} onChange={v=>upd(i,'image',v)} uploadImage={uploadImage} label="Program Image" />
       <button className="btn" style={{marginTop:10}} onClick={()=>{const arr=[...progs]; arr.splice(i,1); setData({...data,programs:arr});}}>Remove Program</button>
     </div>)}
-    <button className="btn btn-soft" onClick={()=> setData({...data,programs:[...progs,{key:'new-'+Date.now(),title:'New Program',icon:'✦',date:'',time:'',description:'Describe impact.',image:'https://images.unsplash.com/photo-1488521787991-ed7bbaae773c?auto=format&fit=crop&w=500&q=70'}]})}>+ Add Program</button>
+    <button className="btn btn-soft" onClick={()=> setData({...data,programs:[...progs,{key:'new-'+Date.now(),title:'New Program',icon:'✦',date:'',time:'',description:'Describe impact.',image:''}]})}>+ Add Program</button>
   </div>;
 }
 
@@ -275,7 +271,7 @@ function ProjectsTab({data,setData,uploadImage}){
       <Field label="Description"><textarea rows={2} value={p.description} onChange={e=>upd(i,'description',e.target.value)} /></Field>
       <button className="btn" onClick={()=>{const arr=[...projs]; arr.splice(i,1); setData({...data,projects:arr});}}>Remove Project</button>
     </div>)}
-    <button className="btn btn-soft" onClick={()=> setData({...data,projects:[...projs,{title:'New Project',status:'Current',category:'General',progress:0,image:'https://images.unsplash.com/photo-1503676260728-1c00da094a0b?auto=format&fit=crop&w=800&q=80',description:'Project description'}]})}>+ Add Project</button>
+    <button className="btn btn-soft" onClick={()=> setData({...data,projects:[...projs,{title:'New Project',status:'Current',category:'General',progress:0,image:'',description:'Project description'}]})}>+ Add Project</button>
   </div>;
 }
 
@@ -293,7 +289,7 @@ function GalleryTab({data,setData,uploadImage}){
         <button className="btn" style={{width:'100%',marginTop:6}} onClick={()=>{const arr=[...items]; arr.splice(i,1); setData({...data,gallery:arr});}}>Remove</button>
       </div>)}
     </div>
-    <button className="btn btn-soft" style={{marginTop:12}} onClick={()=> setData({...data,gallery:[...items,{category:'education',src:'https://images.unsplash.com/photo-1497633762265-9d179a990aa6?auto=format&fit=crop&w=800&q=80',alt:'New gallery image'}]})}>+ Add Image</button>
+    <button className="btn btn-soft" style={{marginTop:12}} onClick={()=> setData({...data,gallery:[...items,{category:'general',src:'',alt:''}]})}>+ Add Image</button>
   </div>;
 }
 
@@ -412,9 +408,103 @@ function MoreTab({data,setData}){
       </div>)}
       <button className="btn btn-soft" onClick={()=>setData({...data,serviceTimes:[...sts,{day:'Sunday',items:['9:30 AM Service']}]})}>+ Add Service</button>
     </div>
-    <Field label="Donate Title"><input className="input" value={di.title||''} onChange={e=>setData({...data,donateInfo:{...di,title:e.target.value}})} /></Field>
-    <Field label="Donate Text"><textarea rows={4} value={di.text||''} onChange={e=>setData({...data,donateInfo:{...di,text:e.target.value}})} /></Field>
-    <Field label="Donate Phone Note"><textarea rows={2} value={di.phoneNote||''} onChange={e=>setData({...data,donateInfo:{...di,phoneNote:e.target.value}})} /></Field>
+    <div>
+      <p style={{fontWeight:700,margin:'8px 0 6px'}}>Donation Page</p>
+      {[
+        ['eyebrow','Eyebrow'],['title','Title'],['formTitle','Form Title'],['paypalHeading','PayPal Heading'],
+        ['secureLabel','Secure Label'],['invalidNote','Invalid Form Note'],['recurringNote','Recurring Note'],
+        ['stepsTitle','Steps Title'],['monthlyTitle','Monthly Title'],['monthlyButton','Monthly Button Label'],
+        ['helpTitle','Help Title'],['demoSummary','Demo Summary'],['demoButton','Demo Button Label'],['savingButton','Saving Button Label'],
+        ['phoneNote','Donate Phone Note'],
+      ].map(([k,label])=> <Field key={k} label={label}><input className="input" value={di[k]||''} onChange={e=>setData({...data,donateInfo:{...di,[k]:e.target.value}})} /></Field>)}
+      <Field label="Donate Text"><textarea rows={4} value={di.text||''} onChange={e=>setData({...data,donateInfo:{...di,text:e.target.value}})} /></Field>
+      <Field label="Monthly Text"><textarea rows={2} value={di.monthlyText||''} onChange={e=>setData({...data,donateInfo:{...di,monthlyText:e.target.value}})} /></Field>
+      <Field label="Steps (one per line)"><textarea rows={3} value={(di.steps||[]).join('\n')} onChange={e=>setData({...data,donateInfo:{...di,steps:e.target.value.split('\n').map(s=>s.trim()).filter(Boolean)}})} /></Field>
+      <Field label="Amount Buttons (comma separated numbers)"><input className="input" value={(di.amounts||[]).join(', ')} onChange={e=>setData({...data,donateInfo:{...di,amounts:e.target.value.split(',').map(s=>s.trim()).filter(Boolean)}})} /></Field>
+      <Field label="Gift Tiers (one per line: Amount | Label)"><textarea rows={4} value={(di.tiers||[]).map(t=>`${t.amount||''} | ${t.label||''}`).join('\n')} onChange={e=>setData({...data,donateInfo:{...di,tiers:e.target.value.split('\n').map(l=>l.trim()).filter(Boolean).map(l=>{const [amount,...rest]=l.split('|').map(s=>s.trim()); return {amount,label:rest.join(' | ')};})}})} /></Field>
+      <Field label="Donation Purposes (one per line)"><textarea rows={5} value={(di.purposes||[]).join('\n')} onChange={e=>setData({...data,donateInfo:{...di,purposes:e.target.value.split('\n').map(s=>s.trim()).filter(Boolean)}})} /></Field>
+    </div>
     <Field label="Map Query"><input className="input" value={data.contact?.mapQuery||''} onChange={e=>setData({...data,contact:{...(data.contact||{}),mapQuery:e.target.value}})} /></Field>
+  </div>;
+}
+
+const PAGE_SCHEMA = [
+  ['home','Home Page',[
+    ['serviceEyebrow','Service Eyebrow'],['serviceTitle','Service Title'],['serviceButton','Service Button'],
+    ['missionEyebrow','Mission Eyebrow'],['missionTitle','Mission Title'],['missionText','Mission Text','textarea'],
+    ['visionButton','Vision Button'],['beliefsButton','Beliefs Button'],
+    ['ministriesEyebrow','Ministries Eyebrow'],['ministriesTitle','Ministries Title'],['ministriesText','Ministries Text','textarea'],
+    ['ministriesButton','Ministries Button'],['programLinkText','Program Link Text'],
+    ['testimonialsEyebrow','Testimonials Eyebrow'],['testimonialsTitle','Testimonials Title'],
+    ['scriptureEyebrow','Scripture Eyebrow'],['scriptureNote','Scripture Note','textarea'],['scriptureButton','Scripture Button'],
+  ]],
+  ['about','About Page',[
+    ['eyebrow','Eyebrow'],['lead','Lead','textarea'],['storyTitle','Story Title'],['scriptures','Story Scriptures (one per line)','lines'],
+    ['storyNote','Story Note','textarea'],['visionTitle','Vision Title'],['missionTitle','Mission Title'],
+    ['leadershipTitle','Leadership Title'],['leadershipEmpty','Leadership Empty Note'],
+    ['valuesEyebrow','Values Eyebrow'],['valuesTitle','Values Title'],['valuesEmpty','Values Empty Note'],
+    ['ctaTitle','CTA Title'],['ctaText','CTA Text','textarea'],['ctaButton','CTA Button'],
+  ]],
+  ['programs','Programs Page',[
+    ['eyebrow','Eyebrow'],['title','Title'],['lead','Lead','textarea'],['ctaTitle','CTA Title'],['ctaText','CTA Text','textarea'],['empty','Empty Note'],
+  ]],
+  ['projects','Projects Page',[
+    ['eyebrow','Eyebrow'],['title','Title'],['lead','Lead','textarea'],
+    ['currentTitle','Current Title'],['currentNote','Current Note'],['currentEmpty','Current Empty Note'],
+    ['completedTitle','Completed Title'],['completedEmpty','Completed Empty Note'],
+  ]],
+  ['gallery','Gallery Page',[
+    ['eyebrow','Eyebrow'],['title','Title'],['lead','Lead','textarea'],['empty','Empty Note'],
+  ]],
+  ['news','News Page',[
+    ['eyebrow','Eyebrow'],['title','Title'],['lead','Lead','textarea'],['empty','Empty Note'],['readMore','Read More Link'],
+    ['faqsTitle','FAQs Title'],['faqsNote','FAQs Note'],['faqsEmpty','FAQs Empty Note'],
+  ]],
+  ['beliefs','Beliefs Page',[
+    ['eyebrow','Eyebrow'],['title','Title'],['lead','Lead','textarea'],['empty','Empty Note'],
+    ['joinEyebrow','Join Eyebrow'],['joinTitle','Join Title'],['joinText','Join Text'],
+    ['joinButtonVision','Vision Button'],['joinButtonContact','Contact Button'],
+  ]],
+  ['vision','Vision Page',[
+    ['eyebrow','Eyebrow'],['callTitle','Call Card Title'],['callScripture','Call Card Scripture'],
+    ['leastTitle','Least Card Title'],['leastScripture','Least Card Scripture'],['inviteButton','Invite Button'],['empty','Empty Note'],
+  ]],
+  ['contact','Contact Page',[
+    ['eyebrow','Eyebrow'],['title','Title'],['lead','Lead','textarea'],['formTitle','Form Title'],['findTitle','Find Us Title'],
+    ['responseNote','Response Note'],['secureNote','Secure Note'],
+  ]],
+  ['volunteer','Volunteer Page',[
+    ['eyebrow','Eyebrow'],['title','Title'],['lead','Lead','textarea'],['waysTitle','Ways Title'],['waysText','Ways Text','textarea'],
+    ['formTitle','Form Title'],['skills','Skills (one per line)','lines'],
+  ]],
+  ['success','Success Page',[
+    ['title','Title'],['text','Text','textarea'],['scripture','Scripture','textarea'],['homeButton','Home Button'],['projectsButton','Projects Button'],
+  ]],
+  ['cancel','Cancel Page',[
+    ['title','Title'],['text','Text','textarea'],['contactButton','Contact Button'],
+  ]],
+  ['footer','Footer & Layout',[
+    ['description','Footer Description','textarea'],['trust','Trust Badges (one per line)','lines'],
+    ['ministryTitle','Ministry Column Title'],['serviceTimesTitle','Service Times Title'],['findUsTitle','Find Us Title'],
+    ['rights','Copyright Suffix'],['pillarsLine','Bottom Tagline'],
+  ]],
+];
+
+function PagesTab({data,setData}){
+  const pages=data.pages||{};
+  const upd=(sec,k,v)=> setData({...data, pages:{...pages, [sec]:{...(pages[sec]||{}), [k]:v}}});
+  return <div className="admin-form">
+    <p className="small-note" style={{margin:0}}>All page text, headings, buttons and footer content shown on the public site. Leave a field empty to hide that element.</p>
+    {PAGE_SCHEMA.map(([sec,label,fields])=> <details key={sec} className="admin-card">
+      <summary style={{fontWeight:700,cursor:'pointer'}}>{label}</summary>
+      <div style={{display:'grid',gap:10,marginTop:10}}>
+        {fields.map(([k,fl,type])=> {
+          const val=pages[sec]?.[k];
+          if(type==='lines') return <Field key={k} label={fl}><textarea rows={3} value={(Array.isArray(val)?val:[]).join('\n')} onChange={e=>upd(sec,k,e.target.value.split('\n').map(s=>s.trim()).filter(Boolean))} /></Field>;
+          if(type==='textarea') return <Field key={k} label={fl}><textarea rows={3} value={val||''} onChange={e=>upd(sec,k,e.target.value)} /></Field>;
+          return <Field key={k} label={fl}><input className="input" value={val||''} onChange={e=>upd(sec,k,e.target.value)} /></Field>;
+        })}
+      </div>
+    </details>)}
   </div>;
 }
