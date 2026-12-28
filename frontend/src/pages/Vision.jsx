@@ -13,7 +13,7 @@ export default function Vision() {
       <h1>{v.title || 'What We Do'}</h1>
       <p className="lead">{v.intro || 'Sharing the Gospel and serving the poor across South India.'}</p>
       <div style={{ marginTop: 10 }}>
-        {(v.verses || []).map((vs, i) => <span key={i} className="verse-chip">📖 {vs}</span>)}
+        {(v.verses || []).map((vs, i) => <span key={i} className="verse-chip">{vs}</span>)}
       </div>
     </div></section>
     <section className="section"><div className="container grid grid-2">
