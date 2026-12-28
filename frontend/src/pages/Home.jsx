@@ -31,39 +31,10 @@ export default function Home() {
 
   return (
     <>
-      <section className="hero hero-skin">
-        <div className="container hero-grid">
-          <div className="reveal">
-            <p className="eyebrow">{hero.eyebrow}</p>
-            <h1>{hero.title}</h1>
-            <p className="lead">{hero.subtitle}</p>
-            {org.heroScripture && (
-              <div className="scripture-box" style={{ marginTop: 14 }}>
-                {org.heroScripture}
-              </div>
-            )}
-            <div className="hero-actions">
-              <Link className="btn btn-primary" to="/donate">
-                {hero.ctaPrimary || "Donate Now"}
-              </Link>
-              <Link className="btn btn-soft" to="/vision">
-                {hero.ctaSecondary || "Explore Our Mission"}
-              </Link>
-            </div>
-            <div className="trust-strip">
-              <span>🔒 PayPal Secure</span>
-              <span>✓ Since 1980s</span>
-              <span>♥ Water • Bibles • Food</span>
-            </div>
-          </div>
-          <div className="reveal">
-            <ImageCarousel images={(hero.images || []).map(resolveImg)} alt="Dwell For Christ ministry" />
-            <p className="hero-note">
-              Every gift is stewarded in love — bore wells, blankets, Bibles,
-              sewing machines, children care & pastor training across Andhra
-              Pradesh.
-            </p>
-          </div>
+      <section className="hero hero-skin hero-only">
+        <div className="container">
+          <h1 className="hero-title">{hero.title}</h1>
+          <ImageCarousel images={(hero.images || []).map(resolveImg)} alt="Dwell For Christ ministry" />
         </div>
       </section>
 
@@ -291,9 +262,6 @@ export default function Home() {
                 flexWrap: "wrap",
               }}
             >
-              <Link className="btn btn-gold" to="/donate">
-                Donate
-              </Link>
               <Link className="btn" to="/contact">
                 Call {org.phone}
               </Link>

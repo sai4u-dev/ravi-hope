@@ -1,5 +1,4 @@
 import { useContent } from '../context/ContentContext.jsx';
-import { Link } from 'react-router-dom';
 import { API_URL } from '../api.js';
 import useReveal from '../hooks/useReveal.js';
 
@@ -33,7 +32,7 @@ export default function Projects() {
   return <>
     <section className="hero"><div className="container"><p className="eyebrow">Projects — Past, present & next wells</p><h1>Current campaigns and completed impact.</h1><p className="lead">Blankets • Children • Bore Wells • Bibles • Sewing Machines • Church Work • Bible Conference. Every campaign is donor-funded, field-verified and prayerfully reported.</p></div></section>
     <section className="section"><div className="container">
-      <div className="section-head"><div><h2>Current Projects</h2><p className="small-note">Your donation can make a difference in hundreds of lives.</p></div><Link className="btn btn-primary" to="/donate">Fund a Project</Link></div>
+      <div className="section-head"><div><h2>Current Projects</h2><p className="small-note">Your donation can make a difference in hundreds of lives.</p></div></div>
       <div className="grid grid-3">{current.map((pr, i) => card(pr, i, false))}
         {!current.length && <p className="small-note">No current projects yet. Add one from Admin → Content → Projects.</p>}
       </div>

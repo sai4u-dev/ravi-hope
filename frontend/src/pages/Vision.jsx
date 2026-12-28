@@ -32,7 +32,6 @@ export default function Vision() {
           <h3 style={{ color: '#fff' }}>{v.invitationTitle || 'An Invitation'}</h3>
           <p style={{ opacity: .93 }}>{v.invitationText || 'Join us in prayer and giving.'}</p>
           <div style={{ display: 'flex', gap: 8, marginTop: 10, flexWrap: 'wrap' }}>
-            <Link className="btn" style={{ background: '#fff', color: 'var(--green)' }} to="/donate">Support the Vision</Link>
             <Link className="btn" style={{ background: 'transparent', color: '#fff', borderColor: '#fff' }} to="/contact">Email Us</Link>
           </div>
         </div>

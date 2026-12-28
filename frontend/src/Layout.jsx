@@ -135,7 +135,6 @@ export default function Layout() {
           <div className="nav-mobile-extras">
             <Link to="/volunteer" onClick={() => setNavOpen(false)}>🤝 Serve as Volunteer</Link>
             <button type="button" onClick={() => { setNavOpen(false); setBibleOpen(true); }}>📖 Read Bible PDF</button>
-            <Link to="/donate" className="mobile-donate" onClick={() => setNavOpen(false)}>❤ Donate Now</Link>
           </div>
         </nav>
         <div className="nav-actions">
@@ -179,7 +178,7 @@ export default function Layout() {
         <div>
           <h3>Service Times</h3>
           {serviceTimes.map((s, i) => <p key={i} style={{ marginBottom: 8 }}><strong>{s.day}</strong><br />{(s.items || []).map((t, j) => <span key={j}>{t}<br /></span>)}</p>)}
-          <p><Link to="/volunteer">Volunteer →</Link> · <Link to="/donate">Donate →</Link></p>
+          <p><Link to="/volunteer">Volunteer →</Link></p>
         </div>
         <div>
           <h3>Find Us</h3>

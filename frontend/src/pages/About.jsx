@@ -45,7 +45,6 @@ export default function About() {
     <section className="section"><div className="container"><div className="cta-band">
       <div><h3>Partner with a village church today</h3><p className="small-note">Bore wells, Bibles, blankets, sewing machines — every gift preaches where Christ is not known.</p></div>
       <div style={{ display: 'flex', gap: 8, flexWrap: 'wrap' }}>
-        <Link className="btn btn-primary" to="/donate">Give with trust →</Link>
         <Link className="btn" to="/vision">Read Our Vision</Link>
       </div>
     </div></div></section>
