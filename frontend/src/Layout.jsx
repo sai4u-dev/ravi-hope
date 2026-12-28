@@ -90,7 +90,7 @@ export default function Layout() {
   const pillars = data.pillars || [];
   const serviceTimes = data.serviceTimes || [];
   const bibleUrl = org.biblePdfUrl || '';
-  const projectMenu = [['/projects', 'All Projects'], ...(data.programs || []).filter(p => p.key).map(p => [`/programs#${p.key}`, p.title || p.key])];
+  const projectMenu = [['/projects', 'All Projects'], ...(data.programs || []).filter(p => p.key).map(p => [`/programs/${p.key}`, p.title || p.key])];
   const trust = (pf.trust || []).filter(Boolean);
 
   return <>

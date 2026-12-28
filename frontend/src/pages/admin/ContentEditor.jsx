@@ -447,6 +447,9 @@ const PAGE_SCHEMA = [
   ]],
   ['programs','Programs Page',[
     ['eyebrow','Eyebrow'],['title','Title'],['lead','Lead','textarea'],['ctaTitle','CTA Title'],['ctaText','CTA Text','textarea'],['empty','Empty Note'],
+    ['detailLearnMore','Program Card Link Text'],['detailBack','Detail Back Link'],['detailDonateButton','Detail Donate Button'],
+    ['detailContactButton','Detail Contact Button'],['detailNotFoundTitle','Detail Not Found Title'],
+    ['detailNotFoundText','Detail Not Found Text','textarea'],['detailNotFoundButton','Detail Not Found Button'],
   ]],
   ['projects','Projects Page',[
     ['eyebrow','Eyebrow'],['title','Title'],['lead','Lead','textarea'],

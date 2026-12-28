@@ -154,7 +154,7 @@ export default function Home() {
                   )}
                   {hm.programLinkText && (
                     <Link
-                      to={`/programs#${p.key}`}
+                      to={`/programs/${p.key}`}
                       className="small-note"
                       style={{
                         color: "var(--green)",

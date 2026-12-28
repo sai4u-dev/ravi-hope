@@ -3,6 +3,7 @@ import Layout from './Layout.jsx';
 import Home from './pages/Home.jsx';
 import About from './pages/About.jsx';
 import Programs from './pages/Programs.jsx';
+import ProgramDetail from './pages/ProgramDetail.jsx';
 import Projects from './pages/Projects.jsx';
 import Gallery from './pages/Gallery.jsx';
 import News from './pages/News.jsx';
@@ -39,6 +40,7 @@ export default function App() {
         <Route path="/" element={<Home />} />
         <Route path="/about" element={<About />} />
         <Route path="/programs" element={<Programs />} />
+        <Route path="/programs/:key" element={<ProgramDetail />} />
         <Route path="/donate" element={<Donate />} />
         <Route path="/projects" element={<Projects />} />
         <Route path="/gallery" element={<Gallery />} />

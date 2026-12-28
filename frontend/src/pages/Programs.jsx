@@ -1,5 +1,5 @@
 import { useEffect } from 'react';
-import { useLocation } from 'react-router-dom';
+import { Link, useLocation } from 'react-router-dom';
 import { useContent } from '../context/ContentContext.jsx';
 import useReveal from '../hooks/useReveal.js';
 import { imgUrl, hideBroken } from '../utils/img.js';
@@ -34,6 +34,7 @@ export default function Programs() {
         {(p.date || p.time) && <p className="small-note" style={{ margin: '4px 0', color: 'var(--green)', fontWeight: 700 }}>{p.date || 'Date TBA'}{p.time ? ` · ${p.time}` : ''}</p>}
         <p className="small-note">{p.description}</p>
         {p.image && <img src={imgUrl(p.image)} onError={hideBroken} alt={p.title || ''} style={{ width: '100%', height: 200, objectFit: 'cover', borderRadius: 12, marginTop: 10, border: '1px solid var(--border)' }} />}
+        {pp.detailLearnMore && <Link to={`/programs/${p.key}`} className="small-note" style={{ color: 'var(--green)', fontWeight: 700, marginTop: 8, display: 'inline-block' }}>{pp.detailLearnMore}</Link>}
       </article>) : (pp.empty ? <p className="small-note">{pp.empty}</p> : null)}
     </div></section>
     {(pp.ctaTitle || pp.ctaText) && (

@@ -457,7 +457,14 @@ const DEFAULT_DATA = {
       "lead": "Each ministry serves poor churches & villages in Andhra Pradesh — spiritually and morally strengthening where the Gospel is not known.",
       "ctaTitle": "Ready to fund hope?",
       "ctaText": "Choose Bore Wells, Blankets, Children, Bibles, Sewing Machines, Church Work or Bible Conference on the donation page.",
-      "empty": "Ministries loading… if empty, publish from Admin → Content → Programs."
+      "empty": "Ministries loading… if empty, publish from Admin → Content → Programs.",
+      "detailLearnMore": "Learn more →",
+      "detailBack": "← All Ministries",
+      "detailDonateButton": "Donate to This Ministry",
+      "detailContactButton": "Contact Us",
+      "detailNotFoundTitle": "Program not found",
+      "detailNotFoundText": "This ministry could not be found. Browse all ministries from the Programs page.",
+      "detailNotFoundButton": "View All Ministries"
     },
     "projects": {
       "eyebrow": "Projects — Past, present & next wells",
